@@ -1,0 +1,10 @@
+{
+  "verified": false,
+  "updated": "",
+  "source": "Placeholder. Replace with the official timetable from the transport section / student gymkhana.",
+  "routes": [
+    { "from": "North Campus", "to": "Mandi town", "note": "Sample only", "departures": ["07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"] },
+    { "from": "Mandi town", "to": "North Campus", "note": "Sample only", "departures": ["08:30", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"] },
+    { "from": "North Campus", "to": "South Campus", "note": "Sample only", "departures": ["08:00", "08:30", "09:00", "12:30", "13:30", "17:30", "18:30"] }
+  ]
+}

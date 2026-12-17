@@ -1,0 +1,1407 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "beaskund-hostel",
+    "name": "Beaskund Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Beaskund"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.997481,
+     31.782252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dashir-hostel",
+    "name": "Dashir Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Dashir"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.996116,
+     31.783494
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "surajtaal-hostel",
+    "name": "Surajtaal Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Surajtaal"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.994097,
+     31.783567
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "suvalsar-hostel",
+    "name": "Suvalsar Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Suvalsar"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.992607,
+     31.78243
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gaurikund-hostel",
+    "name": "Gaurikund Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Gaurikund"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.992519,
+     31.780748
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ganga-hostel",
+    "name": "Ganga Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Ganga"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.993884,
+     31.779506
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "saraswati-hostel",
+    "name": "Saraswati Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Saraswati"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.995903,
+     31.779433
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "yamuna-hostel",
+    "name": "Yamuna Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Yamuna"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.997393,
+     31.78057
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "manimahesh-hostel",
+    "name": "Manimahesh Hostel",
+    "category": "hostel",
+    "area": "South Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Manimahesh"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.986391,
+     31.773778
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "nako-hostel",
+    "name": "Nako Hostel",
+    "category": "hostel",
+    "area": "South Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Nako"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.985157,
+     31.775004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "prashar-hostel",
+    "name": "Prashar Hostel",
+    "category": "hostel",
+    "area": "South Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Prashar",
+     "Parashar"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.983266,
+     31.774726
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "renuka-hostel",
+    "name": "Renuka Hostel",
+    "category": "hostel",
+    "area": "South Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Renuka"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.982609,
+     31.773222
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "chandrataal-hostel",
+    "name": "Chandrataal Hostel",
+    "category": "hostel",
+    "area": "South Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Chandrataal"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.983843,
+     31.771996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rewalsar-hostel",
+    "name": "Rewalsar Hostel",
+    "category": "hostel",
+    "area": "South Campus",
+    "description": "Student hostel.",
+    "verified": false,
+    "aliases": [
+     "Rewalsar"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.985734,
+     31.772274
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pine-mess",
+    "name": "Pine Mess",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Pine",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.996011,
+     31.782207
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "oak-mess",
+    "name": "Oak Mess",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Oak",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.994506,
+     31.78252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "alder-mess",
+    "name": "Alder Mess",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Alder",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.993683,
+     31.781423
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "peepal-mess",
+    "name": "Peepal Mess",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Peepal",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.994681,
+     31.780433
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tulsi-mess",
+    "name": "Tulsi Mess",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Tulsi",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.996119,
+     31.780917
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cedar-mess-d1",
+    "name": "Cedar Mess (D1)",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Cedar",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98504,
+     31.774279
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "maple-mess-d2",
+    "name": "Maple Mess (D2)",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Maple",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.983777,
+     31.774169
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gulmohar-mess-d3",
+    "name": "Gulmohar Mess (D3)",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Gulmohar",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.983513,
+     31.773134
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "amaltaas-mess",
+    "name": "Amaltaas Mess",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Amaltaas",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.984613,
+     31.772605
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sanobar-mess",
+    "name": "Sanobar Mess",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Mess / dining hall.",
+    "verified": false,
+    "aliases": [
+     "Sanobar",
+     "mess",
+     "dining"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.985556,
+     31.773313
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "treepie-canteen",
+    "name": "Treepie Canteen",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Treepie",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.995497,
+     31.783045
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "drongo-canteen",
+    "name": "Drongo Canteen",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Drongo",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.993642,
+     31.782631
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "monal-canteen",
+    "name": "Monal Canteen",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Monal",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.993145,
+     31.781086
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "red-start-canteen",
+    "name": "Red Start Canteen",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Red Start",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.994503,
+     31.779955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parakeet-canteen",
+    "name": "Parakeet Canteen",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Parakeet",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.996358,
+     31.780369
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cuckoo-canteen",
+    "name": "Cuckoo Canteen",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Cuckoo",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.996855,
+     31.781914
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "magpie-canteen",
+    "name": "Magpie Canteen",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Magpie",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98425,
+     31.774682
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sunbird-canteen",
+    "name": "Sunbird Canteen",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Sunbird",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.983082,
+     31.773292
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bulbul-canteen",
+    "name": "Bulbul Canteen",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Bulbul",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98475,
+     31.772318
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "barbet-canteen",
+    "name": "Barbet Canteen",
+    "category": "food",
+    "area": "South Campus",
+    "description": "Canteen.",
+    "verified": false,
+    "aliases": [
+     "Barbet",
+     "canteen",
+     "snacks",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.985918,
+     31.773708
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "central-library",
+    "name": "Central Library",
+    "category": "academic",
+    "area": "North Campus",
+    "description": "Institute library.",
+    "verified": false,
+    "aliases": [
+     "library",
+     "books"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9946,
+     31.7818
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "academic-blocks-north",
+    "name": "Academic Blocks (North)",
+    "category": "academic",
+    "area": "North Campus",
+    "description": "Main teaching and research buildings.",
+    "verified": false,
+    "aliases": [
+     "A block",
+     "classrooms",
+     "labs",
+     "lecture hall"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9956,
+     31.7811
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "a-9-building",
+    "name": "A-9 Building",
+    "category": "admin",
+    "area": "North Campus",
+    "description": "Infrastructure office is on the third floor.",
+    "verified": false,
+    "aliases": [
+     "A9",
+     "infra office"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9962,
+     31.7808
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "main-auditorium",
+    "name": "Main Auditorium",
+    "category": "academic",
+    "area": "North Campus",
+    "description": "Used for institute events, talks and fests.",
+    "verified": false,
+    "aliases": [
+     "auditorium",
+     "events"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.996,
+     31.7821
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "village-square",
+    "name": "Village Square",
+    "category": "other",
+    "area": "North Campus",
+    "description": "Open hangout space.",
+    "verified": false,
+    "aliases": [
+     "VS",
+     "hangout"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9951,
+     31.7816
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "health-centre-institute-hospital",
+    "name": "Health Centre (Institute Hospital)",
+    "category": "health",
+    "area": "North Campus",
+    "description": "Institute health centre with procedure room and physiotherapy.",
+    "verified": false,
+    "aliases": [
+     "hospital",
+     "doctor",
+     "medical",
+     "clinic",
+     "pharmacy"
+    ],
+    "phone": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9942,
+     31.7805
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "guest-house",
+    "name": "Guest House",
+    "category": "admin",
+    "area": "North Campus",
+    "description": "Institute guest house for visitors.",
+    "verified": false,
+    "aliases": [
+     "visitors",
+     "stay"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9938,
+     31.7827
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "campus-school",
+    "name": "Campus School",
+    "category": "other",
+    "area": "North Campus",
+    "description": "Campus school.",
+    "verified": false,
+    "aliases": [
+     "school",
+     "KV"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9952,
+     31.78
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sports-complex-gym-north",
+    "name": "Sports Complex & Gym (North)",
+    "category": "sports",
+    "area": "North Campus",
+    "description": "Gymnasium, swimming pool, hockey field, tennis, basketball and volleyball courts.",
+    "verified": false,
+    "aliases": [
+     "gym",
+     "swimming pool",
+     "hockey",
+     "tennis",
+     "basketball",
+     "volleyball"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9966,
+     31.7831
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "south-campus-academic-blocks",
+    "name": "South Campus Academic Blocks",
+    "category": "academic",
+    "area": "South Campus",
+    "description": "Older teaching and research blocks.",
+    "verified": false,
+    "aliases": [
+     "labs",
+     "classrooms"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9848,
+     31.7738
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "medical-unit-south",
+    "name": "Medical Unit (South)",
+    "category": "health",
+    "area": "South Campus",
+    "description": "Medical unit on South campus.",
+    "verified": false,
+    "aliases": [
+     "doctor",
+     "medical",
+     "clinic"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9839,
+     31.7731
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sports-complex-south",
+    "name": "Sports Complex (South)",
+    "category": "sports",
+    "area": "South Campus",
+    "description": "Yoga room, badminton hall and table tennis hall.",
+    "verified": false,
+    "aliases": [
+     "badminton",
+     "table tennis",
+     "yoga",
+     "TT"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9853,
+     31.7727
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cricket-football-ground-south",
+    "name": "Cricket & Football Ground (South)",
+    "category": "sports",
+    "area": "South Campus",
+    "description": "Cricket ground and football ground.",
+    "verified": false,
+    "aliases": [
+     "cricket",
+     "football",
+     "ground"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9846,
+     31.7722
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "faculty-staff-recreation-club",
+    "name": "Faculty & Staff Recreation Club",
+    "category": "other",
+    "area": "South Campus",
+    "description": "Recreation centre.",
+    "verified": false,
+    "aliases": [
+     "club"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9835,
+     31.7745
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kamand-bus-stop",
+    "name": "Kamand Bus Stop",
+    "category": "transport",
+    "area": "Kamand",
+    "description": "Buses to Mandi town stop here.",
+    "verified": false,
+    "aliases": [
+     "bus",
+     "Kamand village"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9832,
+     31.7712
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mandi-bus-stand-isbt",
+    "name": "Mandi Bus Stand (ISBT)",
+    "category": "transport",
+    "area": "Mandi town",
+    "description": "Main bus stand for HRTC and private buses to Kamand, Kullu, Manali, Chandigarh and Delhi.",
+    "verified": false,
+    "aliases": [
+     "ISBT",
+     "bus stand",
+     "HRTC"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9285,
+     31.71
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "seri-manch",
+    "name": "Seri Manch",
+    "category": "sight",
+    "area": "Mandi town",
+    "description": "Open-air stage in the heart of town. Venue for the Shivratri fair.",
+    "verified": false,
+    "aliases": [
+     "Seri",
+     "Shivratri"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9318,
+     31.7076
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "indira-market",
+    "name": "Indira Market",
+    "category": "shop",
+    "area": "Mandi town",
+    "description": "Underground market around Seri Manch: clothes, electronics, food.",
+    "verified": false,
+    "aliases": [
+     "market",
+     "shopping"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9323,
+     31.708
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bhutnath-temple",
+    "name": "Bhutnath Temple",
+    "category": "sight",
+    "area": "Mandi town",
+    "description": "Old Shiva temple near the town centre.",
+    "verified": false,
+    "aliases": [
+     "temple",
+     "Shiva"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9311,
+     31.7071
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "panchvaktra-temple",
+    "name": "Panchvaktra Temple",
+    "category": "sight",
+    "area": "Mandi town",
+    "description": "Shiva temple at the confluence of the Beas and Suketi rivers.",
+    "verified": false,
+    "aliases": [
+     "temple",
+     "Beas"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.928,
+     31.7113
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "victoria-bridge",
+    "name": "Victoria Bridge",
+    "category": "sight",
+    "area": "Mandi town",
+    "description": "Historic suspension bridge over the Beas.",
+    "verified": false,
+    "aliases": [
+     "bridge",
+     "Beas"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.929,
+     31.7104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "zonal-hospital-mandi",
+    "name": "Zonal Hospital Mandi",
+    "category": "health",
+    "area": "Mandi town",
+    "description": "Main government hospital in Mandi.",
+    "verified": false,
+    "aliases": [
+     "hospital",
+     "emergency",
+     "government hospital"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.93,
+     31.704
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "prashar-lake",
+    "name": "Prashar Lake",
+    "category": "sight",
+    "area": "Around Mandi",
+    "description": "High-altitude lake with a pagoda temple. Popular weekend trek.",
+    "verified": false,
+    "aliases": [
+     "Parashar",
+     "lake",
+     "trek"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1004,
+     31.7548
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rewalsar-lake",
+    "name": "Rewalsar Lake",
+    "category": "sight",
+    "area": "Around Mandi",
+    "description": "Lake town sacred to Hindus, Buddhists and Sikhs.",
+    "verified": false,
+    "aliases": [
+     "Tso Pema",
+     "lake"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.833,
+     31.634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pandoh-dam",
+    "name": "Pandoh Dam",
+    "category": "sight",
+    "area": "Around Mandi",
+    "description": "Dam on the Beas on the way to Kullu.",
+    "verified": false,
+    "aliases": [
+     "dam"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.061,
+     31.672
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "shobla-multiplex-kullu",
+    "name": "Shobla Multiplex, Kullu",
+    "category": "cinema",
+    "area": "Nearby towns",
+    "description": "Working multiplex on Ramshila Road, Kullu. About 70 km from campus (around 2 hours by road). Listed on District for showtimes.",
+    "verified": false,
+    "aliases": [
+     "movies",
+     "cinema",
+     "theatre",
+     "Kullu"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.109,
+     31.969
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "piccadily-multiplex-manali",
+    "name": "Piccadily Multiplex, Manali",
+    "category": "cinema",
+    "area": "Nearby towns",
+    "description": "Multiplex in Manali, about 110 km from campus.",
+    "verified": false,
+    "aliases": [
+     "movies",
+     "cinema",
+     "theatre",
+     "Manali"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.188,
+     32.242
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "yaashitaa-multiplex-palampur",
+    "name": "Yaashitaa Multiplex, Palampur",
+    "category": "cinema",
+    "area": "Nearby towns",
+    "description": "Multiplex at Ghuggar, Palampur, about 110 km from campus.",
+    "verified": false,
+    "aliases": [
+     "movies",
+     "cinema",
+     "theatre",
+     "Palampur"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.545,
+     32.105
+    ]
+   }
+  }
+ ]
+}

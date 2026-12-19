@@ -24,12 +24,22 @@ const CATS = {
 };
 const CAT_ORDER = ['food', 'pharmacy', 'market', 'stationery', 'transport', 'atm', 'health', 'hostel', 'academic', 'sports', 'sight', 'hotel', 'cinema', 'services', 'admin', 'other'];
 
-const sceneBearing = (s) => (W < H * 0.85 && s.pbearing != null ? s.pbearing : s.bearing);
-const SCENES = {
-  kamand: { title: 'KAMAND', kicker: 'IIT Mandi · Kamand campus', sub: 'North and South campus, joined by the road along the Uhl and the Kataula Khad, 14 km up the valley from Mandi.', bearing: -32, pbearing: 58, tilt: 58, thumb: 'k' },
-  road:   { title: 'THE ROAD', kicker: 'Kamand → Mandi · 20 km', sub: 'The Mandi–Bajaura road winds down the Uhl valley from campus to the Mandi bus stand. Drag the slider to ride it.', bearing: 28, tilt: 62, thumb: 'r' },
-  mandi:  { title: 'MANDI', kicker: 'Chhoti Kashi of the hills', sub: 'Mandi town on the Beas: Seri Manch, the old temples, the markets, hospitals and the bus stand.', bearing: -12, tilt: 56, thumb: 'm' },
+// One big map; the dropdown only moves the camera.
+const BEARING = { wide: -24, tall: 37 };   // Mandi bottom-left → Kamand top-right; vertical on phones
+const mapBearing = () => (W < H * 0.85 ? BEARING.tall : BEARING.wide);
+const VIEWS = {
+  all:    { title: 'WHOLE MAP', kicker: 'Mandi → IIT Mandi', thumb: 'r', box: null },
+  mandi:  { title: 'MANDI', kicker: 'Town, temples, markets, bus stand', thumb: 'm', box: [76.919, 31.697, 76.949, 31.721] },
+  road:   { title: 'THE ROAD', kicker: '20 km up the Uhl valley', thumb: 'r', box: [76.940, 31.712, 76.988, 31.770] },
+  kamand: { title: 'IIT MANDI', kicker: 'North + South campus', thumb: 'k', box: [76.976, 31.766, 77.006, 31.790] },
+  north:  { title: 'NORTH CAMPUS', kicker: 'Messes, library, hostels', thumb: 'k', box: [76.990, 31.777, 77.004, 31.787] },
+  south:  { title: 'SOUTH CAMPUS', kicker: 'Gate, cricket ground, D-block', thumb: 'k', box: [76.979, 31.767, 76.991, 31.778] },
 };
+const GMAPS = [
+  ['IIT Mandi', 'https://www.google.com/maps/search/?api=1&query=IIT+Mandi+Kamand+Campus'],
+  ['Mandi town', 'https://www.google.com/maps/search/?api=1&query=Mandi%2C+Himachal+Pradesh'],
+];
+const AREA_ORDER = ['Mandi town', 'Kamand', 'South Campus', 'North Campus'];
 
 // Diorama palette (after the Panchgani poster: green tops, layered earth sides)
 const PAL = {
@@ -50,7 +60,8 @@ const canvas = $('#stage'), ctx = canvas.getContext('2d');
 const pinsEl = $('#pins');
 let W = 0, H = 0, DPR = 1;
 let D = null;              // scene data
-let sceneId = null;
+let viewId = 'all';
+let tripOn = false;
 let G = null;              // projected geometry cache
 const cam = { x: 0, y: 0, zoom: 1, fit: 1, bearing: -30, tilt: 0.58, hills: 1, bld: 1.8 };
 let places = [], pois = [], unplaced = null, bus = null, route = null;
@@ -143,8 +154,10 @@ function buildCache() {
   water.forEach((w) => push(w.l, 'water', w));
   roads.forEach((r) => push(r.l, 'roads', r));
   let routeP = null;
-  if (route && sceneId === 'road') routeP = route.w.map(([x, y]) => [PX(x, y), PY(x, y), levelAt(x, y)]);
-  G = { levels, slab, byLevel, objs, routeP, maxL: Math.max(0, ...D.levels.map((l) => l.i)) };
+  if (route && route.w) routeP = route.w.map(([x, y]) => [PX(x, y), PY(x, y), levelAt(x, y)]);
+  let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+  for (const p of slab) { const r = p[0]; for (let i = 0; i < r.length; i += 2) { bx0 = Math.min(bx0, r[i]); bx1 = Math.max(bx1, r[i]); by0 = Math.min(by0, r[i + 1]); by1 = Math.max(by1, r[i + 1]); } }
+  G = { levels, slab, byLevel, objs, routeP, bounds: [bx0, by0, bx1, by1], maxL: Math.max(0, ...D.levels.map((l) => l.i)) };
   G.ms = performance.now() - t0;
 }
 
@@ -314,7 +327,7 @@ function drawSnap() {
 }
 
 // ---------------------------------------------------------------- camera
-function zoomBounds() { return [cam.fit * 0.55, cam.fit * 14]; }
+function zoomBounds() { return [cam.fit * 0.6, cam.fit * 40]; }
 function setZoom(z, sx = W / 2, sy = H / 2) {
   const [a, b] = zoomBounds(); z = clamp(z, a, b);
   const [px, py] = screenToPlane(sx, sy);
@@ -330,27 +343,62 @@ function setView(bearing, tilt) {
   if (tilt != null) cam.tilt = tilt;
   buildCache(); lookAtWorld(x, y); syncViewSliders(); requestRender();
 }
-function fitScene() {
+function insets() {
+  const kp = $('#key-panel'), wide = W > 700;
+  const l = wide && kp && !kp.classList.contains('collapsed') ? kp.getBoundingClientRect().right + 8 : 16;
+  return { l, r: W > 640 ? 76 : 64, t: W > 640 ? 76 : 140, b: 96 };
+}
+// Camera that frames a set of world points (x, y, level)
+function frame(pts) {
   setRot();
   let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-  for (const p of D.slab) { const r = p[0]; for (let i = 0; i < r.length; i += 2) { const X = PX(r[i], r[i + 1]), Y = PY(r[i], r[i + 1]); minX = Math.min(minX, X); maxX = Math.max(maxX, X); minY = Math.min(minY, Y); maxY = Math.max(maxY, Y); } }
-  const zTop = lvZ(G ? G.maxL : 10) * zf;
-  minY -= zTop * 0.6;
-  const padT = 110, padB = 120;
-  cam.fit = Math.min((W - 60) / (maxX - minX), (H - padT - padB) / (maxY - minY + 40));
-  cam.zoom = cam.fit;
-  cam.x = (minX + maxX) / 2; cam.y = (minY + maxY) / 2 + (padT - padB) / 2 / cam.zoom * -1;
+  for (const [x, y, l] of pts) { const X = PX(x, y), Y = PY(x, y) - lvZ(l || 0) * zf; minX = Math.min(minX, X); maxX = Math.max(maxX, X); minY = Math.min(minY, Y); maxY = Math.max(maxY, Y); }
+  const I = insets();
+  const zoom = Math.min((W - I.l - I.r) / Math.max(1, maxX - minX), (H - I.t - I.b) / Math.max(1, maxY - minY));
+  // centre of the free area, not of the screen
+  const cx = (minX + maxX) / 2 - ((I.l - I.r) / 2) / zoom, cy = (minY + maxY) / 2 - ((I.t - I.b) / 2) / zoom;
+  return { x: cx, y: cy, zoom };
+}
+function slabPts() {
+  const out = [];
+  for (const p of D.slab) { const r = p[0]; for (let i = 0; i < r.length; i += 2) out.push([r[i], r[i + 1], 0]); }
+  out.push(...out.slice(0, 1));
+  return out;
+}
+function fitScene() {
+  const f = frame(slabPts());
+  cam.fit = f.zoom; cam.zoom = f.zoom; cam.x = f.x; cam.y = f.y;
   syncZoomSlider();
 }
+function viewCam(id) {
+  const v = VIEWS[id];
+  if (!v || !v.box) { const f = frame(slabPts()); return f; }
+  const [w, s2, e, n] = v.box, pts = [];
+  for (const lon of [w, e]) for (const lat of [s2, n]) { const [x, y] = ll2w(lon, lat); pts.push([x, y, levelAt(x, y)]); }
+  return frame(pts);
+}
+function goView(id, ms = 1100) {
+  if (!VIEWS[id]) id = 'all';
+  viewId = id;
+  const v = VIEWS[id];
+  $('#scene-title').textContent = v.title; $('#scene-kicker').textContent = v.kicker;
+  document.title = `${v.title[0] + v.title.slice(1).toLowerCase()} · Kamand Map`;
+  if (!selected) history.replaceState(null, '', id === 'all' ? location.pathname + location.search : `#${id}`);
+  const c = viewCam(id);
+  flyCam(c.x, c.y, c.zoom, ms);
+}
 let anim = null;
-function flyTo(x, y, z, zoom, ms = 900) {
+function flyTo(x, y, z, zoom, ms = 900) { const [X, Y] = project(x, y, z); flyCam(X, Y, zoom, ms); }
+function flyCam(X, Y, zoom, ms = 900) {
   cancelAnimationFrame(anim);
-  const [X, Y] = project(x, y, z);
   const s = { x: cam.x, y: cam.y, z: cam.zoom }, t0 = performance.now();
+  // zoom out a little mid-flight on long hops so you see where you're going
+  const far = Math.hypot(X - s.x, Y - s.y) * Math.min(s.z, zoom) > Math.max(W, H) * 1.2;
   const e = (t) => 1 - Math.pow(1 - t, 3);
   const step = (now) => {
     const t = Math.min(1, (now - t0) / ms), k = e(t);
-    cam.x = lerp(s.x, X, k); cam.y = lerp(s.y, Y, k); cam.zoom = Math.exp(lerp(Math.log(s.z), Math.log(zoom), k));
+    cam.x = lerp(s.x, X, k); cam.y = lerp(s.y, Y, k);
+    cam.zoom = Math.exp(lerp(Math.log(s.z), Math.log(zoom), k) + (far ? Math.log(0.55) * Math.sin(Math.PI * k) : 0));
     syncZoomSlider(); requestRender(t < 1 ? 'move' : 'full');
     if (t < 1) anim = requestAnimationFrame(step);
   };
@@ -378,7 +426,7 @@ let keyNumbers = new Map();
 function updatePins() {
   if (!D) return;
   for (const n of pinNodes.values()) n._seen = false;
-  const zr = cam.zoom / cam.fit;
+  const zr = cam.zoom / 0.16; // ~1 at a whole-campus view
   const medals = [];
   const items = sceneItems();
   for (const { kind, it } of items) {
@@ -400,9 +448,10 @@ function updatePins() {
         n.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -100%)`;
         n.classList.toggle('sel', isSel);
         n.style.zIndex = isSel ? 5 : it.key ? 3 : 2;
-        if (it.key && zr < 5.5) medals.push({ it, sx, sy });
+        if (it.key && zr > 0.55 && zr < 2.6) medals.push({ it, sx, sy });
         if (zr > 2.2 && labelMode === 'all' && !it.key) label('pl:' + it.id, it.name, sx, sy + 2);
       } else {
+        if (zr < 0.35 && !isSel) continue;
         dot('p:' + it.id, it, it.category, sx, sy, zr < 0.9, isSel, () => select('place', it));
       }
     } else {
@@ -442,11 +491,13 @@ function updatePins() {
     const [x, y] = ll2w(me.lon, me.lat);
     if (inSlab(x, y)) { const [sx, sy] = worldToScreen(x, y, lvZ(levelAt(x, y))); const n = nodeFor('me', () => { const e = document.createElement('div'); e.className = 'me'; return e; }); n.style.left = sx + 'px'; n.style.top = sy + 'px'; }
   }
-  if (sceneId === 'road' && route) {
+  if (route && route.w) {
+    if (tripOn) {
     const [x, y] = routePoint(journeyF);
     const [sx, sy] = worldToScreen(x, y, lvZ(levelAt(x, y)) + 4);
     const n = nodeFor('journey', () => { const e = document.createElement('div'); e.className = 'busmark'; e.innerHTML = '<div>YOU · ▲</div>'; return e; });
     n.style.left = sx + 'px'; n.style.top = sy + 'px';
+    }
     for (const b of liveBuses()) {
       const [bx, by] = routePoint(b.f);
       const [qx, qy] = worldToScreen(bx, by, lvZ(levelAt(bx, by)) + 4);
@@ -497,20 +548,20 @@ function select(kind, it, { fly = false } = {}) {
     <div class="pop-actions">
       <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=${walk ? 'walking' : 'driving'}">Directions</a>
       <button class="btn" id="pop-share">Share</button>
-      ${isPlace ? `<a class="btn" href="live.html#place=${encodeURIComponent(it.id)}" title="Open in the live 3D map">3D map</a>` : ''}
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}">Google Maps</a>
     </div>`;
-  $('#pop-share').onclick = () => share(name, isPlace ? `#${sceneId}/${it.id}` : `#${sceneId}`);
+  $('#pop-share').onclick = () => share(name, isPlace ? `#p/${it.id}` : '');
   pop.hidden = false;
   pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
-  if (isPlace) history.replaceState(null, '', `#${sceneId}/${it.id}`);
-  if (fly) flyTo(it._x, it._y, lvZ(it._l), Math.max(cam.zoom, cam.fit * 3));
+  if (isPlace) history.replaceState(null, '', `#p/${it.id}`);
+  if (fly) flyTo(it._x, it._y, lvZ(it._l), Math.max(cam.zoom, 0.45));
   requestRender('full');
 }
 function deselect() {
   if (!selected) return;
   selected = null; pop.classList.add('closing');
   setTimeout(() => { pop.hidden = true; pop.classList.remove('closing'); }, 180);
-  history.replaceState(null, '', `#${sceneId}`);
+  history.replaceState(null, '', viewId === 'all' ? location.pathname + location.search : `#${viewId}`);
   requestRender('full');
 }
 function positionPopover() {
@@ -574,11 +625,12 @@ const THUMBS = {
   l: '<svg viewBox="0 0 56 44"><rect width="56" height="44" fill="#d9e7d0"/><path d="M0 30 20 18l14 8 22-12" stroke="#fff" stroke-width="3" fill="none"/><circle cx="34" cy="20" r="4" fill="#e2483d"/></svg>',
 };
 function renderSceneMenu() {
-  $('#scene-items').innerHTML = Object.entries(SCENES).map(([id, s]) =>
-    `<button class="scene-item" data-scene="${id}" aria-current="${id === sceneId}"><span class="thumb">${THUMBS[s.thumb]}</span><span><b>${s.title}</b><small>${esc(s.kicker)}</small></span></button>`).join('') +
-    `<a class="scene-item" href="live.html" style="color:inherit;text-decoration:none"><span class="thumb">${THUMBS.l}</span><span><b>LIVE 3D MAP</b><small>Real streets, terrain &amp; every shop from OpenStreetMap</small></span></a>`;
-  $('#scene-items').querySelectorAll('[data-scene]').forEach((b) => (b.onclick = () => { closeMenu(sceneMenu, sceneBtn); loadScene(b.dataset.scene); }));
+  $('#scene-items').innerHTML = Object.entries(VIEWS).map(([id, v]) =>
+    `<button class="scene-item" data-view="${id}" aria-current="${id === viewId}"><span class="thumb">${THUMBS[v.thumb]}</span><span><b>${v.title}</b><small>${esc(v.kicker)}</small></span></button>`).join('') +
+    `<div class="menu-sub">Open in Google Maps</div><div class="gm-links">${GMAPS.map(([n, u]) => `<a class="btn" target="_blank" rel="noopener" href="${u}">${gmIcon}${esc(n)}</a>`).join('')}</div>`;
+  $('#scene-items').querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => { closeMenu(sceneMenu, sceneBtn); deselect(); goView(b.dataset.view); }));
 }
+const gmIcon = '<svg viewBox="0 0 24 24" class="i" style="width:16px;height:16px"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 sceneBtn.onclick = () => toggleMenu(sceneMenu, sceneBtn, 'left', renderSceneMenu);
 
 // filter menu
@@ -623,7 +675,7 @@ $('#s-rot').oninput = (e) => { paintRange(e.target); setView(+e.target.value, nu
 $('#s-tilt').oninput = (e) => { paintRange(e.target); setView(null, +e.target.value / 100); };
 $('#s-hills').oninput = (e) => { paintRange(e.target); cam.hills = +e.target.value / 100; syncViewSliders(); requestRender(); };
 $('#s-bld').oninput = (e) => { paintRange(e.target); cam.bld = +e.target.value / 100; syncViewSliders(); requestRender(); };
-$('#view-reset').onclick = () => { const s = SCENES[sceneId]; cam.hills = 1; cam.bld = 1.8; cam.bearing = sceneBearing(s); cam.tilt = s.tilt / 100; buildCache(); fitScene(); syncViewSliders(); requestRender(); };
+$('#view-reset').onclick = () => { cam.hills = 1; cam.bld = 1.8; cam.bearing = mapBearing(); cam.tilt = 0.6; buildCache(); fitScene(); syncViewSliders(); requestRender(); goView(viewId, 600); };
 viewMenu.querySelectorAll('[data-labels]').forEach((b) => (b.onclick = () => {
   labelMode = b.dataset.labels; viewMenu.querySelectorAll('[data-labels]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); requestRender('full');
 }));
@@ -637,7 +689,7 @@ function syncZoomSlider() {
 zs.oninput = () => { const [a, b] = zoomBounds(); paintRange(zs); setZoom(a * Math.pow(b / a, zs.value / 100)); requestRender('move'); };
 $('#zoom-in').onclick = () => zoomAnim(cam.zoom * 1.6);
 $('#zoom-out').onclick = () => zoomAnim(cam.zoom / 1.6);
-$('#compass').onclick = () => { const s = SCENES[sceneId]; setView(sceneBearing(s), null); };
+$('#compass').onclick = () => setView(mapBearing(), null);
 function zoomAnim(z) { const [x, y] = centerWorld(); const [a, b] = zoomBounds(); flyTo(x, y, 0, clamp(z, a, b), 350); }
 
 // ---------------------------------------------------------------- search
@@ -665,7 +717,7 @@ function doSearch() {
   }).join('') : `<div class="result-empty">Nothing called “${esc(searchEl.value)}” yet.</div>`;
   if (resultsEl.hidden) { anchorMenu(resultsEl, $('#search-box'), 'right'); }
 }
-function sceneOfPoi(q) { return q._scene ? SCENES[q._scene].title[0] + SCENES[q._scene].title.slice(1).toLowerCase() : ''; }
+function sceneOfPoi(q) { return q._area || ''; }
 searchEl.addEventListener('input', doSearch);
 searchEl.addEventListener('focus', () => searchEl.value && doSearch());
 searchEl.addEventListener('keydown', (e) => {
@@ -678,37 +730,44 @@ resultsList.addEventListener('click', async (e) => {
   const h = hits[+b.dataset.i];
   if (h.kind === 'unplaced') { toast('Not pinned yet. Long-press the map where it is to grab its coordinates.'); return; }
   closeMenu(resultsEl); searchEl.blur();
-  const target = h.kind === 'place' ? h.it._scene : h.it._scene;
-  if (!target) { // outside all scenes: open the live map
-    if (h.kind === 'place') location.href = `live.html#place=${encodeURIComponent(h.it.id)}`; return;
+  if (!h.it._in) { // outside the map (Kullu, Manali…): hand over to Google Maps
+    const [lon, lat] = h.kind === 'place' ? h.it.lnglat : [h.it.x, h.it.y];
+    window.open(`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, '_blank', 'noopener'); return;
   }
-  if (target !== sceneId) await loadScene(target);
   select(h.kind, h.it, { fly: true });
 });
 
-// ---------------------------------------------------------------- key drawer
+// ---------------------------------------------------------------- drawers + key panel
 function openDrawer(id, btn) {
-  for (const d of ['key-drawer', 'bus-drawer']) if (d !== id) closeDrawer(d);
   const el = $('#' + id); el.hidden = false; btn?.setAttribute('aria-expanded', 'true');
 }
 function closeDrawer(id) {
   const el = $('#' + id); if (el.hidden) return;
   el.classList.add('closing');
   setTimeout(() => { el.hidden = true; el.classList.remove('closing'); }, 190);
-  ({ 'key-drawer': $('#key-btn'), 'bus-drawer': $('#bus-btn') })[id]?.setAttribute('aria-expanded', 'false');
+  ({ 'bus-drawer': $('#bus-btn') })[id]?.setAttribute('aria-expanded', 'false');
 }
 document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => closeDrawer(b.dataset.close)));
-$('#key-btn').onclick = () => $('#key-drawer').hidden ? (renderKey(), openDrawer('key-drawer', $('#key-btn'))) : closeDrawer('key-drawer');
+function setKeyOpen(open, save = true) {
+  const kp = $('#key-panel');
+  kp.classList.toggle('collapsed', !open);
+  $('#key-toggle').setAttribute('aria-expanded', String(open));
+  $('#key-toggle').setAttribute('aria-label', open ? 'Collapse key' : 'Show key');
+  if (save) try { localStorage.setItem('kmap.key', open ? '1' : '0'); } catch {}
+}
+$('#key-toggle').onclick = () => setKeyOpen($('#key-panel').classList.contains('collapsed'));
+$('#key-head').onclick = (e) => { if (!e.target.closest('#key-toggle') && $('#key-panel').classList.contains('collapsed')) setKeyOpen(true); };
 function renderKey() {
-  $('#key-title').textContent = `Key · ${SCENES[sceneId].title.toLowerCase().replace(/^\w/, (c) => c.toUpperCase())}`;
   const ks = places.filter((p) => p._in && p.key);
-  $('#key-list').innerHTML = ks.map((p) => `<li><button class="key-item" data-id="${p.id}"><span class="key-num">${keyNumbers.get(p.id)}</span><span><strong>${esc(p.name)}</strong><small>${esc(CATS[p.category]?.label)} · ${esc(p.area)}</small></span>${iconSvg(iconFor(p.category, p.name))}</button></li>`).join('');
-  $('#key-list').querySelectorAll('[data-id]').forEach((b) => (b.onclick = () => { const p = places.find((x) => x.id === b.dataset.id); if (innerWidth < 640) closeDrawer('key-drawer'); select('place', p, { fly: true }); }));
+  const groups = AREA_ORDER.map((a) => [a, ks.filter((p) => p.area === a)]).filter(([, l]) => l.length);
+  $('#key-list').innerHTML = groups.map(([a, l]) => `<li class="key-group">${esc(a)}</li>` + l.map((p) =>
+    `<li><button class="key-item" data-id="${p.id}"><span class="key-num">${keyNumbers.get(p.id)}</span><span><strong>${esc(p.name)}</strong><small>${esc(CATS[p.category]?.label)}</small></span>${iconSvg(iconFor(p.category, p.name))}</button></li>`).join('')).join('');
+  $('#key-list').querySelectorAll('[data-id]').forEach((b) => (b.onclick = () => { const p = places.find((x) => x.id === b.dataset.id); if (W <= 700) setKeyOpen(false, false); select('place', p, { fly: true }); }));
+  $('#key-gm').innerHTML = GMAPS.map(([n, u]) => `<a target="_blank" rel="noopener" href="${u}">${gmIcon}${esc(n)}</a>`).join('');
   if (unplaced) {
     $('#unplaced-note').textContent = unplaced.note;
-    const rel = sceneId === 'kamand' ? unplaced.items : [];
-    $('#unplaced-list').innerHTML = rel.map(([n, a]) => `<li>${esc(n)} <span style="opacity:.6">(${esc(a)})</span></li>`).join('');
-    $('.unplaced').hidden = !rel.length;
+    $('#unplaced-list').innerHTML = unplaced.items.map(([n, a]) => `<li>${esc(n)} <span style="opacity:.6">(${esc(a)})</span></li>`).join('');
+    $('.unplaced').hidden = !unplaced.items.length;
   }
 }
 
@@ -840,11 +899,11 @@ function routePoint(f) {
 }
 function renderJourney() {
   const j = $('#journey');
-  j.hidden = sceneId !== 'road';
-  $('#trip-btn').classList.toggle('on', sceneId === 'road');
-  if (sceneId !== 'road' || !route) return;
+  j.hidden = !tripOn;
+  $('#trip-btn').classList.toggle('on', tripOn);
+  if (!tripOn || !route) return;
   $('#journey-meta').textContent = `${(route.len / 1000).toFixed(1)} km · ~50 min by bus`;
-  $('#journey-stops').innerHTML = route.stops.map((s, i) => `<span class="jstop" style="left:${(s.f * 100).toFixed(1)}%" title="${esc(s.p.name)}">${i + 1}</span>`).join('');
+  $('#journey-stops').innerHTML = route.stops.map((s) => `<span class="jstop" style="left:${(s.f * 100).toFixed(1)}%" title="${esc(s.p.name)}">${keyNumbers.get(s.p.id) || '•'}</span>`).join('');
   updateJourney();
 }
 function updateJourney() {
@@ -858,59 +917,82 @@ function updateJourney() {
 $('#s-journey').oninput = (e) => {
   journeyF = +e.target.value / 1000; paintRange(e.target); updateJourney();
   const [x, y] = routePoint(journeyF); lookAtWorld(x, y, lvZ(levelAt(x, y)));
-  if (cam.zoom < cam.fit * 2.2) setZoom(cam.fit * 2.6);
+  if (cam.zoom < 0.3) setZoom(0.35);
   requestRender('move');
 };
-$('#trip-btn').onclick = () => { if (sceneId !== 'road') loadScene('road'); else { journeyF = 0; updateJourney(); fitScene(); requestRender(); } };
+$('#trip-btn').onclick = () => {
+  tripOn = !tripOn; renderJourney();
+  if (tripOn) { journeyF = 0; updateJourney(); const [x, y] = routePoint(0); flyTo(x, y, lvZ(levelAt(x, y)), Math.max(cam.zoom, 0.35)); }
+  requestRender('full');
+};
 
 // ---------------------------------------------------------------- gestures
+// Touch: 1 finger pans, 2 fingers pinch-zoom + twist-rotate (both at once), long-press drops a pin.
+// Mouse: left-drag pans, wheel zooms, right-drag rotates (sideways) and tilts (up/down), long-press drops a pin.
 const ptrs = new Map();
-let gesture = null, moved = false, pressT = 0;
+let gesture = null, moved = false, pressT = 0, rotRaf = 0;
 canvas.addEventListener('pointerdown', (e) => {
   canvas.setPointerCapture(e.pointerId);
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, btn: e.button });
   moved = false; cancelAnimationFrame(anim);
   startGesture();
   clearTimeout(pressT);
-  if (ptrs.size === 1) pressT = setTimeout(() => { if (!moved) dropPin(e.clientX, e.clientY); }, 600);
+  if (ptrs.size === 1 && e.button === 0) pressT = setTimeout(() => { if (!moved) dropPin(e.clientX, e.clientY); }, 650);
 });
 function startGesture() {
   const p = [...ptrs.values()];
-  if (p.length === 1) gesture = { kind: 'pan', x: p[0].x, y: p[0].y, cx: cam.x, cy: cam.y };
+  if (p.length === 1 && p[0].btn === 2) gesture = { kind: 'orbit', x: p[0].x, y: p[0].y, bearing: cam.bearing, tilt: cam.tilt, ...anchorAt(W / 2, H / 2) };
+  else if (p.length === 1) gesture = { kind: 'pan', x: p[0].x, y: p[0].y, cx: cam.x, cy: cam.y };
   else if (p.length >= 2) {
-    const [a, b] = p;
-    gesture = { kind: 'pinch', d: Math.hypot(b.x - a.x, b.y - a.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, zoom: cam.zoom, bearing: cam.bearing, cx: cam.x, cy: cam.y, my0: (a.y + b.y) / 2, tilt: cam.tilt };
+    const [a, b] = p, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    gesture = { kind: 'pinch', d: Math.hypot(b.x - a.x, b.y - a.y), ang: Math.atan2(b.y - a.y, b.x - a.x), zoom: cam.zoom, bearing: cam.bearing, ...anchorAt(mx, my) };
   }
+}
+// world point under a screen point, so rotations/zooms keep it under the fingers
+function anchorAt(sx, sy) { const [X, Y] = screenToPlane(sx, sy); const [wx, wy] = planeToWorld(X, Y); return { wx, wy }; }
+function placeAnchor(wx, wy, sx, sy) { const [X, Y] = project(wx, wy, 0); cam.x = X - (sx - W / 2) / cam.zoom; cam.y = Y - (sy - H / 2) / cam.zoom; }
+function applyRotation(bearing, tilt) {
+  cam.bearing = ((bearing + 540) % 360) - 180; if (tilt != null) cam.tilt = tilt;
+  cancelAnimationFrame(rotRaf);
+  rotRaf = requestAnimationFrame(() => { buildCache(); full(); syncViewSliders(); });
+  setRot();
 }
 canvas.addEventListener('pointermove', (e) => {
   if (!ptrs.has(e.pointerId)) return;
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const pp = ptrs.get(e.pointerId); pp.x = e.clientX; pp.y = e.clientY;
   const p = [...ptrs.values()];
-  if (gesture?.kind === 'pan' && p.length === 1) {
+  if (!gesture) return;
+  if (gesture.kind === 'pan' && p.length === 1) {
     const dx = p[0].x - gesture.x, dy = p[0].y - gesture.y;
-    if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; canvas.classList.add('dragging'); }
+    if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; canvas.classList.add('dragging'); clearTimeout(pressT); }
+    if (!moved) return;
     cam.x = gesture.cx - dx / cam.zoom; cam.y = gesture.cy - dy / cam.zoom;
-    requestRender('move');
-  } else if (gesture?.kind === 'pinch' && p.length >= 2) {
-    moved = true;
+    clampCam(); requestRender('move');
+  } else if (gesture.kind === 'orbit') {
+    const dx = p[0].x - gesture.x, dy = p[0].y - gesture.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    applyRotation(gesture.bearing + dx * 0.35, clamp(gesture.tilt + dy * 0.003, 0.25, 1));
+    placeAnchor(gesture.wx, gesture.wy, W / 2, H / 2);
+  } else if (gesture.kind === 'pinch' && p.length >= 2) {
+    moved = true; clearTimeout(pressT);
     const [a, b] = p;
     const d = Math.hypot(b.x - a.x, b.y - a.y), ang = Math.atan2(b.y - a.y, b.x - a.x);
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const dAng = (ang - gesture.ang) * 180 / Math.PI;
-    if (Math.abs(dAng) > 6 || gesture.rotating) {
-      gesture.rotating = true;
-      cam.bearing = gesture.bearing; cam.x = gesture.cx; cam.y = gesture.cy;
-      setView(gesture.bearing - dAng, null);
-      return;
-    }
-    cam.x = gesture.cx; cam.y = gesture.cy; cam.zoom = gesture.zoom;
-    const [px, py] = screenToPlane(gesture.mx, gesture.my);
-    const [a1, b1] = zoomBounds();
-    cam.zoom = clamp(gesture.zoom * d / gesture.d, a1, b1);
-    cam.x = px - (mx - W / 2) / cam.zoom; cam.y = py - (my - H / 2) / cam.zoom;
-    syncZoomSlider(); requestRender('move');
+    let dAng = (ang - gesture.ang) * 180 / Math.PI; if (dAng > 180) dAng -= 360; if (dAng < -180) dAng += 360;
+    if (!gesture.rotating && Math.abs(dAng) > 10) { gesture.rotating = true; gesture.ang0 = dAng; }
+    const [z0, z1] = zoomBounds();
+    cam.zoom = clamp(gesture.zoom * d / gesture.d, z0, z1);
+    if (gesture.rotating) applyRotation(gesture.bearing - (dAng - gesture.ang0), null);
+    placeAnchor(gesture.wx, gesture.wy, mx, my);
+    syncZoomSlider(); if (!gesture.rotating) requestRender('move');
   }
 });
+function clampCam() {
+  // keep some of the island on screen
+  if (!G) return;
+  const b = G.bounds; const m = 0.35 * Math.min(W, H) / cam.zoom;
+  cam.x = clamp(cam.x, b[0] - m, b[2] + m); cam.y = clamp(cam.y, b[1] - m, b[3] + m);
+}
 function endPtr(e) {
   clearTimeout(pressT);
   ptrs.delete(e.pointerId);
@@ -919,7 +1001,7 @@ function endPtr(e) {
 }
 canvas.addEventListener('pointerup', (e) => {
   const wasMoved = moved; endPtr(e);
-  if (!wasMoved && ptrs.size === 0) {
+  if (!wasMoved && ptrs.size === 0 && e.button === 0) {
     resultsEl.hidden || closeMenu(resultsEl);
     if (selected) deselect();
     const now = performance.now();
@@ -931,20 +1013,12 @@ canvas.addEventListener('pointercancel', endPtr);
 function zoomAt(sx, sy, f) { setZoom(cam.zoom * f, sx, sy); requestRender('move'); }
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
-  if (e.shiftKey) { setView(cam.bearing + e.deltaY * 0.2, null); return; }
   const f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0022));
   zoomAt(e.clientX, e.clientY, f);
 }, { passive: false });
-canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); dropPin(e.clientX, e.clientY); });
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 window.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, textarea')) return;
-  const k = e.key, step = 80 / cam.zoom;
-  if (k === 'ArrowLeft') cam.x -= step; else if (k === 'ArrowRight') cam.x += step; else if (k === 'ArrowUp') cam.y -= step; else if (k === 'ArrowDown') cam.y += step;
-  else if (k === '+' || k === '=') return zoomAnim(cam.zoom * 1.5); else if (k === '-') return zoomAnim(cam.zoom / 1.5);
-  else if (k === 'q') return setView(cam.bearing - 10, null); else if (k === 'e') return setView(cam.bearing + 10, null);
-  else if (k === 'Escape') { deselect(); for (const [m, b] of menus) closeMenu(m, b); closeDrawer('key-drawer'); closeDrawer('bus-drawer'); return; }
-  else return;
-  requestRender('move');
+  if (e.key === 'Escape') { deselect(); for (const [m, b] of menus) closeMenu(m, b); closeDrawer('bus-drawer'); }
 });
 function dropPin(sx, sy) {
   const [X, Y] = screenToPlane(sx, sy);
@@ -962,50 +1036,47 @@ $('#locate').onclick = () => {
   navigator.geolocation.getCurrentPosition((pos) => {
     me = { lon: pos.coords.longitude, lat: pos.coords.latitude };
     const [x, y] = ll2w(me.lon, me.lat);
-    if (inSlab(x, y)) { flyTo(x, y, lvZ(levelAt(x, y)), Math.max(cam.zoom, cam.fit * 3)); toast('You are here'); }
-    else {
-      const other = Object.keys(SCENES).find((id) => id !== sceneId && sceneBoxes[id] && sceneBoxes[id](me.lon, me.lat));
-      toast(other ? `You're near ${SCENES[other].title.toLowerCase()} — switching` : 'You are outside this map', 3000);
-      if (other) loadScene(other);
-    }
+    if (inSlab(x, y)) { flyTo(x, y, lvZ(levelAt(x, y)), Math.max(cam.zoom, 0.5)); toast('You are here'); }
+    else toast('You are outside the map area (Mandi to Kamand)', 3000);
     requestRender('full');
   }, () => { $('#locate').classList.remove('active'); toast('Couldn’t get your location'); }, { enableHighAccuracy: true, timeout: 15000 });
 };
-const sceneBoxes = {};
 
-// ---------------------------------------------------------------- scenes
-const cache = {};
+// ---------------------------------------------------------------- the map
 async function getJSON(u) { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u); return r.json(); }
-async function loadScene(id, { placeId } = {}) {
-  if (!SCENES[id]) id = 'kamand';
-  const s = SCENES[id];
-  canvas.classList.add('swap');
-  $('#scene-title').classList.add('swap');
-  const data = cache[id] || (cache[id] = await getJSON(`data/scenes/${id}.json`));
-  await new Promise((r) => setTimeout(r, sceneId ? 220 : 0));
-  sceneId = id; D = data; selected = null; pop.hidden = true;
-  for (const n of pinNodes.values()) n.remove(); pinNodes.clear();
-  $('#scene-title').textContent = s.title; $('#scene-kicker').textContent = s.kicker; $('#scene-sub').textContent = s.sub;
-  document.title = `${s.title[0] + s.title.slice(1).toLowerCase()} · Kamand Map`;
-  cam.bearing = sceneBearing(s); cam.tilt = s.tilt / 100; cam.hills = 1; cam.bld = id === 'road' ? 2.5 : 1.8;
-  // place membership
+function areaOf(lon, lat) {
+  if (lon > 76.972 && lat > 31.762) return 'IIT Mandi';
+  if (lon < 76.958 && lat < 31.724) return 'Mandi town';
+  return 'On the road';
+}
+function loadWorld(data) {
+  D = data;
+  cam.bearing = mapBearing(); cam.tilt = 0.6; cam.hills = 1; cam.bld = 1.8;
   for (const p of places) { const [x, y] = ll2w(...p.lnglat); p._x = x; p._y = y; p._l = levelAt(x, y); p._in = inSlab(x, y); }
-  for (const q of pois) { const [x, y] = ll2w(q.x, q.y); q._x = x; q._y = y; q._l = levelAt(x, y); q._in = inSlab(x, y) && !(id === 'road' && (q._scene === 'mandi' || q._scene === 'kamand')); }
-  keyNumbers = new Map(); places.filter((p) => p._in && p.key).forEach((p, i) => keyNumbers.set(p.id, i + 1));
+  for (const q of pois) { const [x, y] = ll2w(q.x, q.y); q._x = x; q._y = y; q._l = levelAt(x, y); q._in = inSlab(x, y); q._area = areaOf(q.x, q.y); }
+  const keys = places.filter((p) => p._in && p.key).sort((a, b) => AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area));
+  keyNumbers = new Map(); keys.forEach((p, i) => keyNumbers.set(p.id, i + 1));
   makeTrees();
-  if (id === 'road') prepRoute();
+  prepRoute();
   buildCache(); fitScene(); syncViewSliders();
-  history.replaceState(null, '', `#${id}${placeId ? '/' + placeId : ''}`);
-  render(); lastFullMs = 0;
-  requestAnimationFrame(() => { canvas.classList.remove('swap'); $('#scene-title').classList.remove('swap'); });
-  renderJourney();
-  if (!$('#key-drawer').hidden) renderKey();
-  if (placeId) { const p = places.find((x) => x.id === placeId); if (p && p._in) select('place', p, { fly: true }); }
+}
+function routeFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return { view: 'all' };
+  const [a, b] = h.split('/');
+  if (a === 'p' || (b && places.some((x) => x.id === b))) return { place: b };   // #p/pine-mess, old #kamand/pine-mess
+  if (VIEWS[a]) return { view: a };
+  return { view: 'all' };
+}
+function applyHash(first) {
+  const r = routeFromHash();
+  if (r.place) { const p = places.find((x) => x.id === r.place); if (p && p._in) { select('place', p, { fly: true }); return; } }
+  if (r.view && (first || r.view !== viewId)) goView(r.view, first ? 0 : 1100);
 }
 function makeTrees() {
   // Decorative tree clumps on open hillsides (seeded, so they don't jump around)
   trees = [];
-  const r = rng(hash(sceneId));
+  const r = rng(hash('kamand-world'));
   const occ = new Set();
   const cell = 14;
   const mark = (x, y) => occ.add(Math.round(x / cell) + ',' + Math.round(y / cell));
@@ -1018,8 +1089,7 @@ function makeTrees() {
   const near = (x, y) => { if (wet(x, y)) return true; const cx = Math.round(x / cell), cy = Math.round(y / cell); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (occ.has((cx + i) + ',' + (cy + j))) return true; return false; };
   let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
   for (const p of D.slab) { const q = p[0]; for (let i = 0; i < q.length; i += 2) { minX = Math.min(minX, q[i]); maxX = Math.max(maxX, q[i]); minY = Math.min(minY, q[i + 1]); maxY = Math.max(maxY, q[i + 1]); } }
-  const target = sceneId === 'road' ? 1400 : 1100;
-  const size = sceneId === 'road' ? 22 : 9;
+  const target = 3200, size = 11;
   for (let k = 0; k < target * 6 && trees.length < target; k++) {
     // clumps: pick a centre, then a few trees around it
     const cx = lerp(minX, maxX, r()), cy = lerp(minY, maxY, r());
@@ -1037,35 +1107,31 @@ function makeTrees() {
 function resize() {
   W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1);
   canvas.width = W * DPR; canvas.height = H * DPR;
-  if (D) { const z = cam.zoom / cam.fit; fitScene(); cam.zoom = cam.fit * z; syncZoomSlider(); full(); }
+  if (D) { const z = cam.zoom / cam.fit, [x, y] = centerWorld(); fitScene(); cam.zoom = cam.fit * z; lookAtWorld(x, y); syncZoomSlider(); full(); }
 }
 window.addEventListener('resize', resize);
-window.addEventListener('hashchange', () => {
-  const [sid, pid] = location.hash.slice(1).split('/');
-  if (sid && sid !== sceneId) loadScene(sid, { placeId: pid });
-  else if (pid && (!selected || selected.it.id !== pid)) { const p = places.find((x) => x.id === pid); if (p && p._in) select('place', p, { fly: true }); }
-});
+window.addEventListener('hashchange', () => applyHash(false));
 
 (async function boot() {
   resize();
-  const [pl, po, up, bs, rt] = await Promise.all([
-    getJSON('data/places.geojson'), getJSON('data/poi.json'), getJSON('data/unplaced.json').catch(() => null), getJSON('data/bus.json').catch(() => null), getJSON('data/scenes/route.json').catch(() => null)]);
+  let keyOpen = W > 700;
+  try { const k = localStorage.getItem('kmap.key'); if (k != null && W > 700) keyOpen = k === '1'; } catch {}
+  setKeyOpen(keyOpen, false);
+  const [pl, po, up, bs, rt, world] = await Promise.all([
+    getJSON('data/places.geojson'), getJSON('data/poi.json'), getJSON('data/unplaced.json').catch(() => null), getJSON('data/bus.json').catch(() => null),
+    getJSON('data/scenes/route.json').catch(() => null), getJSON('data/scenes/world.json')]);
   places = pl.features.map((f) => ({ ...f.properties, lnglat: f.geometry.coordinates, _s: norm([f.properties.name, ...(f.properties.aliases || []), f.properties.area, f.properties.description].join(' ')) }));
   pois = po.p.map(([n, c, x, y], i) => ({ i, n, c, x, y, _s: norm(n + ' ' + (CATS[c]?.label || '')) }));
   unplaced = up; bus = bs; route = rt;
-  // which scene each place belongs to (rough boxes, refined per scene by the island outline)
-  const boxes = { kamand: [76.972, 31.762, 77.008, 31.790], mandi: [76.915, 31.692, 76.958, 31.724] };
-  for (const [id, b] of Object.entries(boxes)) sceneBoxes[id] = (lon, lat) => lon > b[0] && lon < b[2] && lat > b[1] && lat < b[3];
-  sceneBoxes.road = (lon, lat) => lon > 76.925 && lon < 77.006 && lat > 31.698 && lat < 31.788;
-  for (const p of places) p._scene = Object.keys(boxes).find((id) => sceneBoxes[id](...p.lnglat)) || null;
-  for (const q of pois) q._scene = Object.keys(boxes).find((id) => sceneBoxes[id](q.x, q.y)) || (sceneBoxes.road(q.x, q.y) ? 'road' : null);
-  updateDockNext(); setInterval(() => { updateDockNext(); if (sceneId === 'road') updatePins(); }, 30000);
-  const [sid, pid] = location.hash.slice(1).split('/');
-  await loadScene(sid || 'kamand', { placeId: pid });
+  loadWorld(world);
+  renderKey();
+  render();
+  updateDockNext(); setInterval(() => { updateDockNext(); updatePins(); }, 30000);
+  applyHash(true);
   $('#loading').classList.add('done');
   setTimeout(() => $('#loading').remove(), 600);
   if (new URLSearchParams(location.search).has('buses')) $('#bus-btn').click();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })().catch((e) => { console.error(e); $('#loading span').textContent = 'Couldn’t load the map. Check your connection.'; });
 
-window.kamand = { cam, get D() { return D; }, loadScene, select, places };
+window.kamand = { cam, get D() { return D; }, goView, select, places };

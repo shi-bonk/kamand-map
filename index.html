@@ -16,15 +16,27 @@
   <canvas id="stage" aria-label="Illustrated map"></canvas>
   <div id="pins" aria-label="Places"></div>
 
-  <!-- Scene title + scene dropdown -->
-  <header class="brand glass" id="brand">
-    <button class="brand-btn" id="scene-btn" aria-haspopup="menu" aria-expanded="false">
-      <span class="brand-kicker" id="scene-kicker">IIT Mandi</span>
-      <span class="brand-title" id="scene-title">KAMAND</span>
-      <span class="brand-caret" aria-hidden="true"></span>
-    </button>
-    <p class="brand-sub" id="scene-sub"></p>
-  </header>
+  <!-- Left column: title + "go to" dropdown, then the key -->
+  <div class="leftcol">
+    <header class="brand glass" id="brand">
+      <button class="brand-btn" id="scene-btn" aria-haspopup="menu" aria-expanded="false" title="Go to">
+        <span class="brand-kicker"><span class="brand-name">Kamand Map</span> · <span id="scene-kicker">Mandi → IIT Mandi</span></span>
+        <span class="brand-title" id="scene-title">WHOLE MAP</span>
+        <span class="brand-caret" aria-hidden="true"></span>
+      </button>
+    </header>
+    <aside class="keypanel glass" id="key-panel" aria-label="Key">
+      <div class="kp-head" id="key-head">
+        <h2>Key</h2>
+        <button class="kp-toggle" id="key-toggle" aria-expanded="true" aria-controls="key-body" aria-label="Collapse key"><span class="caret"></span></button>
+      </div>
+      <div class="kp-body" id="key-body">
+        <ol class="key-list" id="key-list"></ol>
+        <details class="unplaced"><summary>Not on the map yet</summary><p id="unplaced-note"></p><ul id="unplaced-list"></ul></details>
+        <div class="kp-foot"><span>Google Maps</span><span id="key-gm"></span></div>
+      </div>
+    </aside>
+  </div>
   <div class="menu glass pop" id="scene-menu" role="menu" hidden>
     <div class="pop-arrow"></div>
     <div id="scene-items"></div>
@@ -36,8 +48,8 @@
       <svg viewBox="0 0 24 24" class="i"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <input id="search" type="search" placeholder="Search places" autocomplete="off" aria-label="Search places">
     </div>
-    <button class="tool glass" id="filter-btn" aria-haspopup="true" aria-expanded="false" title="Show on map">
-      <svg viewBox="0 0 24 24" class="i"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="tool-label">Show</span><span class="badge" id="filter-count" hidden></span>
+    <button class="tool glass" id="filter-btn" aria-haspopup="true" aria-expanded="false" title="Filters">
+      <svg viewBox="0 0 24 24" class="i"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="tool-label">Filters</span><span class="badge" id="filter-count" hidden></span>
     </button>
     <button class="tool glass" id="view-btn" aria-haspopup="true" aria-expanded="false" title="View">
       <svg viewBox="0 0 24 24" class="i"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="tool-label">View</span>
@@ -47,7 +59,7 @@
 
   <div class="menu glass pop" id="filter-menu" hidden>
     <div class="pop-arrow"></div>
-    <div class="menu-head"><strong>Show on map</strong><span><button class="link" id="filter-all">All</button> · <button class="link" id="filter-none">Key only</button></span></div>
+    <div class="menu-head"><strong>Filters</strong><span><button class="link" id="filter-all">All</button> · <button class="link" id="filter-none">Key only</button></span></div>
     <div id="filter-items" class="filter-grid"></div>
   </div>
 
@@ -76,12 +88,11 @@
 
   <!-- Bottom dock -->
   <nav class="dock glass" id="dock">
-    <button class="dock-btn" id="key-btn" aria-expanded="false"><svg viewBox="0 0 24 24" class="i"><path d="M5 5h14v14H5z"/><path d="M9 9h6M9 12h6M9 15h4"/></svg><span>Key</span></button>
     <button class="dock-btn" id="bus-btn" aria-expanded="false"><svg viewBox="0 0 24 24" class="i"><rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8 20.5v-3M16 20.5v-3"/><circle cx="8.5" cy="14.3" r=".6"/><circle cx="15.5" cy="14.3" r=".6"/></svg><span>Buses</span><em class="dock-next" id="dock-next"></em></button>
     <button class="dock-btn" id="trip-btn"><svg viewBox="0 0 24 24" class="i"><path d="M6 19c0-6 12-4 12-11"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/></svg><span>Road trip</span></button>
   </nav>
 
-  <!-- Journey slider (road scene) -->
+  <!-- Journey slider -->
   <div class="journey glass" id="journey" hidden>
     <div class="journey-top"><strong id="journey-title">Kamand → Mandi</strong><span id="journey-meta"></span></div>
     <div class="journey-track">
@@ -92,13 +103,6 @@
   </div>
 
   <!-- Drawers -->
-  <section class="drawer glass" id="key-drawer" hidden>
-    <div class="drawer-grip" aria-hidden="true"></div>
-    <div class="drawer-head"><h2 id="key-title">Key</h2><button class="x" data-close="key-drawer" aria-label="Close">✕</button></div>
-    <ol class="key-list" id="key-list"></ol>
-    <details class="unplaced"><summary>Not on the map yet</summary><p id="unplaced-note"></p><ul id="unplaced-list"></ul></details>
-  </section>
-
   <section class="drawer glass" id="bus-drawer" hidden>
     <div class="drawer-grip" aria-hidden="true"></div>
     <div class="drawer-head"><h2>Institute buses</h2><button class="x" data-close="bus-drawer" aria-label="Close">✕</button></div>

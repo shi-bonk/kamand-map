@@ -1,5 +1,5 @@
 /* Service worker: offline app shell, fresh data when online, cached map tiles. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL = `shell-${VERSION}`;
 const DATA = `data-${VERSION}`;
 const TILES = 'tiles-v1';
@@ -9,10 +9,7 @@ const SHELL_FILES = [
   './', 'index.html', 'illus.css', 'illus.js', 'icons.js', 'manifest.webmanifest',
   'vendor/fonts/bebas-neue.woff2', 'icons/icon.svg', 'icons/icon-192.png',
   'data/places.geojson', 'data/bus.json', 'data/poi.json', 'data/unplaced.json',
-  'data/scenes/kamand.json', 'data/scenes/road.json', 'data/scenes/mandi.json', 'data/scenes/route.json',
-  // live 3D map (tiles are cached separately as they are viewed)
-  'live.html', 'live.js', 'styles.css',
-  'vendor/maplibre/maplibre-gl.mjs', 'vendor/maplibre/maplibre-gl-worker.mjs', 'vendor/maplibre/maplibre-gl.css',
+  'data/scenes/world.json', 'data/scenes/route.json',
 ];
 
 self.addEventListener('install', (e) => {

@@ -17,8 +17,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.997481,
-     31.782252
+     76.999981,
+     31.782052
     ]
    }
   },
@@ -38,8 +38,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996116,
-     31.783494
+     76.998616,
+     31.783294
     ]
    }
   },
@@ -59,8 +59,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.994097,
-     31.783567
+     76.996597,
+     31.783367
     ]
    }
   },
@@ -80,8 +80,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.992607,
-     31.78243
+     76.995107,
+     31.78223
     ]
    }
   },
@@ -101,8 +101,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.992519,
-     31.780748
+     76.995019,
+     31.780548
     ]
    }
   },
@@ -122,8 +122,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.993884,
-     31.779506
+     76.996384,
+     31.779306
     ]
    }
   },
@@ -143,8 +143,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.995903,
-     31.779433
+     76.998403,
+     31.779233
     ]
    }
   },
@@ -164,8 +164,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.997393,
-     31.78057
+     76.999893,
+     31.78037
     ]
    }
   },
@@ -219,17 +219,18 @@
     "category": "hostel",
     "area": "South Campus",
     "description": "Student hostel.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Prashar",
      "Parashar"
-    ]
+    ],
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.983266,
-     31.774726
+     76.98324,
+     31.77174
     ]
    }
   },
@@ -304,18 +305,19 @@
     "category": "food",
     "area": "North Campus",
     "description": "Mess / dining hall.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Pine",
      "mess",
      "dining"
-    ]
+    ],
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996011,
-     31.782207
+     76.99666,
+     31.78079
     ]
    }
   },
@@ -327,18 +329,19 @@
     "category": "food",
     "area": "North Campus",
     "description": "Mess / dining hall.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Oak",
      "mess",
      "dining"
-    ]
+    ],
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.994506,
-     31.78252
+     76.99886,
+     31.78182
     ]
    }
   },
@@ -360,8 +363,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.993683,
-     31.781423
+     76.996183,
+     31.781223
     ]
    }
   },
@@ -383,8 +386,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.994681,
-     31.780433
+     76.997181,
+     31.780233
     ]
    }
   },
@@ -406,8 +409,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996119,
-     31.780917
+     76.998619,
+     31.780717
     ]
    }
   },
@@ -419,18 +422,19 @@
     "category": "food",
     "area": "South Campus",
     "description": "Mess / dining hall.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Cedar",
      "mess",
      "dining"
-    ]
+    ],
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.98504,
-     31.774279
+     76.98505,
+     31.77328
     ]
    }
   },
@@ -545,8 +549,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.995497,
-     31.783045
+     76.997997,
+     31.782845
     ]
    }
   },
@@ -558,19 +562,20 @@
     "category": "food",
     "area": "North Campus",
     "description": "Canteen.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Drongo",
      "canteen",
      "snacks",
      "cafe"
-    ]
+    ],
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.993642,
-     31.782631
+     76.99671,
+     31.78095
     ]
    }
   },
@@ -593,8 +598,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.993145,
-     31.781086
+     76.995645,
+     31.780886
     ]
    }
   },
@@ -617,8 +622,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.994503,
-     31.779955
+     76.997003,
+     31.779755
     ]
    }
   },
@@ -641,8 +646,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996358,
-     31.780369
+     76.998858,
+     31.780169
     ]
    }
   },
@@ -665,8 +670,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996855,
-     31.781914
+     76.999355,
+     31.781714
     ]
    }
   },
@@ -783,8 +788,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9946,
-     31.7818
+     76.9971,
+     31.7816
     ]
    }
   },
@@ -807,8 +812,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9956,
-     31.7811
+     76.9981,
+     31.7809
     ]
    }
   },
@@ -829,8 +834,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9962,
-     31.7808
+     76.9987,
+     31.7806
     ]
    }
   },
@@ -851,8 +856,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996,
-     31.7821
+     76.9985,
+     31.7819
     ]
    }
   },
@@ -873,8 +878,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9951,
-     31.7816
+     76.9976,
+     31.7814
     ]
    }
   },
@@ -886,7 +891,7 @@
     "category": "health",
     "area": "North Campus",
     "description": "Institute health centre with procedure room and physiotherapy.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "hospital",
      "doctor",
@@ -894,13 +899,14 @@
      "clinic",
      "pharmacy"
     ],
-    "phone": ""
+    "phone": "",
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9942,
-     31.7805
+     76.99455,
+     31.78063
     ]
    }
   },
@@ -921,8 +927,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9938,
-     31.7827
+     76.9963,
+     31.7825
     ]
    }
   },
@@ -943,8 +949,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9952,
-     31.78
+     76.9977,
+     31.7798
     ]
    }
   },
@@ -969,8 +975,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9966,
-     31.7831
+     76.9991,
+     31.7829
     ]
    }
   },
@@ -1004,18 +1010,19 @@
     "category": "health",
     "area": "South Campus",
     "description": "Medical unit on South campus.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "doctor",
      "medical",
      "clinic"
-    ]
+    ],
+    "source": "OpenStreetMap"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9839,
-     31.7731
+     76.98569,
+     31.7733
     ]
    }
   },
@@ -1400,6 +1407,32 @@
     "coordinates": [
      76.545,
      32.105
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sbi-pnb-atms-south-campus",
+    "name": "SBI & PNB ATMs (South Campus)",
+    "category": "atm",
+    "area": "South Campus",
+    "description": "SBI ATM, PNB ATM and a Punjab National Bank branch.",
+    "verified": true,
+    "aliases": [
+     "ATM",
+     "bank",
+     "SBI",
+     "PNB",
+     "cash"
+    ],
+    "source": "OpenStreetMap"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98645,
+     31.77541
     ]
    }
   }

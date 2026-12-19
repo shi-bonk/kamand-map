@@ -30,14 +30,14 @@ const CATEGORY_NOTES = {
 };
 
 const AREAS = [
-  { id: 'north', name: 'North Campus', note: 'Academic blocks, hostels, library, auditorium', center: [76.9950, 31.7815], zoom: 16.3, pitch: 60, bearing: -20 },
-  { id: 'south', name: 'South Campus', note: 'Near Kamand village, by the Uhl river', center: [76.9845, 31.7735], zoom: 16.3, pitch: 60, bearing: 20 },
+  { id: 'north', name: 'North Campus', note: 'Academic blocks, hostels, library, auditorium', center: [76.9975, 31.7813], zoom: 16.3, pitch: 45, bearing: -20 },
+  { id: 'south', name: 'South Campus', note: 'Near Kamand village, by the Uhl river', center: [76.9850, 31.7740], zoom: 16.3, pitch: 45, bearing: 20 },
   { id: 'kamand', name: 'Kamand valley', note: 'Both campuses and the hills around them', center: [76.9900, 31.7770], zoom: 14.2, pitch: 65, bearing: -30 },
   { id: 'mandi', name: 'Mandi town', note: 'About 14 km from campus', center: [76.9310, 31.7080], zoom: 15.8, pitch: 55, bearing: 0 },
   { id: 'region', name: 'Mandi region', note: 'Campus, town, Kullu and day trips', center: [77.02, 31.80], zoom: 9.6, pitch: 45, bearing: 0 },
 ];
 
-const START = { center: [76.9900, 31.7770], zoom: 14.6, pitch: 62, bearing: -25 };
+const START = { center: [76.9910, 31.7775], zoom: 14.8, pitch: 50, bearing: -20 };
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 const TERRAIN_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 
@@ -104,9 +104,9 @@ function addTerrain() {
     map.addSource('hillshade-dem', { type: 'raster-dem', tiles: [TERRAIN_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
   }
   if (!map.getLayer('hillshade')) {
-    map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'hillshade-dem', paint: { 'hillshade-exaggeration': 0.35, 'hillshade-shadow-color': '#3d4f4a' } }, firstSymbolLayer());
+    map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'hillshade-dem', paint: { 'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], 10, 0.3, 15, 0.15, 17, 0], 'hillshade-shadow-color': '#5a6b66', 'hillshade-highlight-color': 'rgba(255,255,255,0)', 'hillshade-accent-color': 'rgba(0,0,0,0)' } }, firstSymbolLayer());
   }
-  map.setTerrain({ source: 'terrain-dem', exaggeration: 1.3 });
+  map.setTerrain({ source: 'terrain-dem', exaggeration: 1 });
   try { map.setSky({ 'sky-color': '#9cc9f0', 'horizon-color': '#e6f1f7', 'fog-color': '#e6f1f7', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.4 }); } catch { /* older styles */ }
 }
 
@@ -351,7 +351,7 @@ function selectPlace(id, { fly = false } = {}) {
   if (activeCats.size && !activeCats.has(p.category)) { activeCats.clear(); refreshFilters(); }
   clearSelection(); selectedId = id;
   markers.get(id)?.el.querySelector('.pin').classList.add('selected');
-  if (fly) map.flyTo({ center: p.lngLat, zoom: Math.max(map.getZoom(), p.area === 'Nearby towns' || p.area === 'Around Mandi' ? 14 : 17), pitch: 60, duration: 1400 });
+  if (fly) map.flyTo({ center: p.lngLat, zoom: Math.max(map.getZoom(), p.area === 'Nearby towns' || p.area === 'Around Mandi' ? 14 : 17), pitch: 45, duration: 1400 });
   history.replaceState(null, '', '#place=' + encodeURIComponent(id));
 
   const c = catOf(p.category);
@@ -399,7 +399,7 @@ btn3d.onclick = () => {
   is3D = !is3D;
   btn3d.textContent = is3D ? '2D' : '3D';
   btn3d.setAttribute('aria-label', is3D ? 'Switch to flat 2D view' : 'Switch to 3D view');
-  if (is3D) { map.setTerrain({ source: 'terrain-dem', exaggeration: 1.3 }); map.easeTo({ pitch: 60, bearing: -20, duration: 900 }); }
+  if (is3D) { map.setTerrain({ source: 'terrain-dem', exaggeration: 1 }); map.easeTo({ pitch: 60, bearing: -20, duration: 900 }); }
   else { map.setTerrain(null); map.easeTo({ pitch: 0, bearing: 0, duration: 900 }); }
 };
 

@@ -1,5 +1,5 @@
 /* Service worker: offline app shell, fresh data when online, cached map tiles. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `shell-${VERSION}`;
 const DATA = `data-${VERSION}`;
 const TILES = 'tiles-v1';

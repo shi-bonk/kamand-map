@@ -1,53 +1,43 @@
 # Kamand Map
 
-An interactive map of the IIT Mandi Kamand campus and Mandi town, made by students for students. It's a Progressive Web App (PWA): one link works on Android, iPhone and laptops, students can "Add to Home Screen", and it keeps working on patchy campus Wi‑Fi.
+An illustrated map of the IIT Mandi Kamand campus, the road down the Uhl valley and Mandi town, made by students for students. It's a Progressive Web App (PWA): one link works on Android, iPhone and laptops, students can "Add to Home Screen", and it keeps working on patchy campus Wi‑Fi.
 
-No build step, no API keys. Plain HTML/CSS/JS + [MapLibre GL](https://maplibre.org) (3D), [OpenFreeMap](https://openfreemap.org) vector tiles from OpenStreetMap, and free AWS terrain tiles for the hills.
+No build step, no API keys. Plain HTML/CSS/JS.
 
-## Features
+## Two maps in one app
 
-- Search across names and nicknames ("pine", "library", "TT", "ISBT")
-- Category filters: hostels, food, academic, health, sports, transport, sights…
-- "You are here" GPS dot, with distance and rough walking time to a place
-- Directions via Google Maps (walking on campus, driving in town)
-- Shareable link per place (`…/#place=pine-mess`) for "meet me at…"
-- Jump to North campus, South campus, Mandi town or the wider region
-- Bus timings panel with the next departure highlighted
-- Works offline: app, places and map tiles you've already viewed are cached
-- Dark mode follows the phone's setting
-- Right-click (desktop) or long-press (phone) on the map to get coordinates and a ready-to-paste GeoJSON snippet for a new place
+**Illustrated map** (`index.html`, `illus.js`, `illus.css`, `icons.js`): a hand-drawn-poster style "diorama". Each scene is a raised island of green terraces with layered earth sides, rivers, roads, little buildings and trees, drawn on a canvas with a custom isometric projection. Key places get red numbered pins and big circular badges with curved names; a numbered key lists them.
 
-## ⚠️ Before sharing with students: fix the starter data
+- Three scenes: **Kamand** (North + South campus), **The Road** (Kamand → Mandi, 20 km) and **Mandi** town
+- Pan, pinch/scroll to zoom, two-finger or Shift+scroll to rotate; View menu with rotate, tilt, hill height and building height sliders
+- Glass windows that melt in with an arrow pointing at what you tapped
+- Search across places, nicknames and ~300 shops, cafés and pharmacies
+- Show menu to filter by category (food, pharmacy, market, stationery, buses, ATMs, health…)
+- **Buses**: the real institute timetable (w.e.f. 9 Nov 2026) with day picker, "leaving after" time slider and countdowns; buses on the road are estimated live on the Road scene. Deep link: `…/?buses`
+- **Road trip** slider: ride the route from North campus to the Mandi bus stand
+- Shareable links per scene and place: `…/#kamand/pine-mess`
+- Right-click (desktop) or long-press (phone) to copy the coordinates and a ready-to-paste GeoJSON snippet
 
-The names in `data/places.geojson` come from the Dean of Students hostel page and the infra office pages, but **most pin positions are approximate** (placed around each campus's centre). Every place has `"verified": false` and shows an "Approx. location" tag in the app until someone checks it.
+**Live 3D map** (`live.html`, `live.js`, `styles.css`): real streets, 3D buildings and terrain with [MapLibre GL](https://maplibre.org), [OpenFreeMap](https://openfreemap.org) vector tiles and AWS terrain tiles. Use it for every shop OpenStreetMap knows about.
 
-To fix a place:
-1. Open the app, long-press the real spot on the map, and note the coordinates.
-2. In `data/places.geojson`, update that place's `coordinates` (**order is `[longitude, latitude]`**) and set `"verified": true`.
+## Data
 
-`data/bus.json` holds **sample** timings. Replace them with the official timetable and set `"verified": true`.
+| File | What it is |
+| --- | --- |
+| `data/places.geojson` | Curated places. `key: true` puts a numbered pin on the illustrated map. `verified: false` means the position is approximate. |
+| `data/unplaced.json` | Places we know exist but haven't pinned yet (shown under "Not on the map yet") |
+| `data/poi.json` | Shops, cafés, pharmacies etc. `[name, category, lon, lat]` from Overture Maps |
+| `data/bus.json` | Institute bus timetable. Each trip: `route`, `dir`, `days`, `bus`, `stops: [[name, "HH:MM" or null]]` |
+| `data/scenes/*.json` | Baked illustration geometry: island outline, terrace levels, water, roads, buildings, labels |
 
-## Data format
+The scene files are generated offline from [Overture Maps](https://overturemaps.org) (roads, buildings, water, places) and AWS Terrain Tiles (elevation), then simplified and projected to metres. To re-bake, run the Python scripts (pyarrow, shapely, scikit-image, scipy, networkx) that read Overture GeoParquet over anonymous S3 for the Mandi bounding box.
 
-```json
-{
-  "type": "Feature",
-  "properties": {
-    "id": "pine-mess",            // unique, used in share links
-    "name": "Pine Mess",
-    "category": "food",           // academic | hostel | food | health | sports | admin | transport | shop | sight | other
-    "area": "North Campus",
-    "description": "Mess / dining hall.",
-    "aliases": ["Pine", "mess"],  // optional: extra search words
-    "timings": "7:30–9:30, 12:30–2:30, 7:30–9:30", // optional
-    "phone": "",                  // optional
-    "verified": false
-  },
-  "geometry": { "type": "Point", "coordinates": [76.9950, 31.7815] }
-}
-```
+### Fixing a place
 
-You can also edit visually at [geojson.io](https://geojson.io): open the file, drag pins, save.
+1. Long-press the real spot on the map and paste the snippet.
+2. In `data/places.geojson`, update the `coordinates` (**order is `[longitude, latitude]`**) and set `"verified": true`.
+
+You can also edit visually at [geojson.io](https://geojson.io).
 
 ## Run locally
 
@@ -58,20 +48,14 @@ python3 -m http.server 8000
 
 (Service workers and GPS need `localhost` or HTTPS.)
 
-## Host it (free)
+## Hosting
 
-- **GitHub Pages**: Settings → Pages → Deploy from branch → `main` / root. Needs a public repo on a free GitHub plan.
-- **Netlify / Vercel / Cloudflare Pages**: import the repo, no build command, publish directory `/`. Works with private repos.
-
-After deploying, bump `VERSION` in `sw.js` whenever you change `app.js`/`styles.css` so phones pick up the new version. Data changes show up on their own.
-
-## Ideas for next steps
-
-- Trace building outlines (polygons) and draw them under the pins
-- In-app walking routes with OSRM / GraphHopper (campus paths need to be in OpenStreetMap first)
-- Contribute verified places back to OpenStreetMap so every map app benefits
-- Photos per place, mess menus, shop opening hours
+GitHub Pages: Settings → Pages → Deploy from branch → `main` / root. After changing JS/CSS, bump `VERSION` in `sw.js` so installed phones pick up the new version. Data changes show up on their own.
 
 ## Credits
 
-Map data © OpenStreetMap contributors (ODbL). Leaflet © Volodymyr Agafonkin (BSD-2, see `vendor/leaflet/LICENSE`).
+- Map data © OpenStreetMap contributors (ODbL), via Overture Maps Foundation (CDLA Permissive 2.0 / ODbL) and OpenFreeMap
+- Terrain: AWS Terrain Tiles (Mapzen, SRTM and others)
+- MapLibre GL JS (BSD-3)
+- Bebas Neue font by Dhiti Thongtaeparak, SIL Open Font License 1.1
+- Bus timetable: IIT Mandi Institute Vehicle Schedule, w.e.f. 9 Nov 2026

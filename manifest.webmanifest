@@ -1,12 +1,12 @@
 {
   "name": "Kamand Map: IIT Mandi & Mandi town",
   "short_name": "Kamand Map",
-  "description": "Find hostels, messes, labs and places around IIT Mandi and Mandi town.",
+  "description": "An illustrated map of IIT Mandi, the road down the valley and Mandi town, with the institute bus timetable.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f5c4d",
+  "background_color": "#1b1411",
+  "theme_color": "#1b1411",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

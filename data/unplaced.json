@@ -1,0 +1,121 @@
+{
+ "note": "Places we know exist but have not pinned yet. Long-press the map to grab coordinates and add them to places.geojson.",
+ "items": [
+  [
+   "Beaskund Hostel",
+   "North"
+  ],
+  [
+   "Dashir Hostel",
+   "North"
+  ],
+  [
+   "Surajtaal Hostel",
+   "North"
+  ],
+  [
+   "Suvalsar Hostel",
+   "North"
+  ],
+  [
+   "Gaurikund Hostel",
+   "North"
+  ],
+  [
+   "Saraswati Hostel",
+   "North"
+  ],
+  [
+   "Yamuna Hostel",
+   "North"
+  ],
+  [
+   "Manimahesh Hostel",
+   "South"
+  ],
+  [
+   "Nako Hostel",
+   "South"
+  ],
+  [
+   "Renuka Hostel",
+   "South"
+  ],
+  [
+   "Chandrataal Hostel",
+   "South"
+  ],
+  [
+   "Rewalsar Hostel",
+   "South"
+  ],
+  [
+   "Alder Mess",
+   "North"
+  ],
+  [
+   "Peepal Mess",
+   "North"
+  ],
+  [
+   "Tulsi Mess",
+   "North"
+  ],
+  [
+   "Amaltaas Mess",
+   "South"
+  ],
+  [
+   "Sanobar Mess",
+   "South"
+  ],
+  [
+   "Treepie Canteen",
+   "North"
+  ],
+  [
+   "Monal Canteen",
+   "North"
+  ],
+  [
+   "Red Start Canteen",
+   "North"
+  ],
+  [
+   "Parakeet Canteen",
+   "North"
+  ],
+  [
+   "Cuckoo Canteen",
+   "North"
+  ],
+  [
+   "Magpie Canteen",
+   "South"
+  ],
+  [
+   "Sunbird Canteen",
+   "South"
+  ],
+  [
+   "Bulbul Canteen",
+   "South"
+  ],
+  [
+   "Barbet Canteen",
+   "South"
+  ],
+  [
+   "Main Auditorium",
+   "North"
+  ],
+  [
+   "A18 Bus Stop",
+   "North"
+  ],
+  [
+   "South Campus OAT Bus Stop",
+   "South"
+  ]
+ ]
+}

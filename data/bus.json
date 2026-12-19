@@ -1,10 +1,758 @@
 {
-  "verified": false,
-  "updated": "",
-  "source": "Placeholder. Replace with the official timetable from the transport section / student gymkhana.",
-  "routes": [
-    { "from": "North Campus", "to": "Mandi town", "note": "Sample only", "departures": ["07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"] },
-    { "from": "Mandi town", "to": "North Campus", "note": "Sample only", "departures": ["08:30", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"] },
-    { "from": "North Campus", "to": "South Campus", "note": "Sample only", "departures": ["08:00", "08:30", "09:00", "12:30", "13:30", "17:30", "18:30"] }
+ "verified": true,
+ "updated": "9 Nov 2026",
+ "source": "IIT Mandi Institute Vehicle Schedule, w.e.f. 9 Nov 2026",
+ "routes": {
+  "mandi": "Campus ↔ Mandi",
+  "gharpa": "North ↔ Gharpa",
+  "shuttle": "North ↔ South shuttle"
+ },
+ "shuttle": {
+  "from": "07:30",
+  "to": "22:00",
+  "weekdayEvery": 15,
+  "weekendEvery": 30,
+  "note": "Tentative: one shuttle leaves each campus every 15 min on weekdays and every 30 min on weekends and holidays."
+ },
+ "notes": [
+  "Mandi buses run North Campus (A18) → A9–A11 → South Campus OAT → Mandi, and back the same way.",
+  "While the South Campus new bridge is under construction, Mandi buses may divert via Auditorium → T-Point (Salgi) → Ghora Farm → Kamand Govt School.",
+  "Old-route extras: 9:15 AM South OAT → North A18, and 6:30 PM North A18 → South OAT.",
+  "Seats 1–15 on North → Gharpa buses are reserved for faculty and staff.",
+  "Buses don’t stop between North and South after 10 PM.",
+  "If the institute declares a different weekday schedule (e.g. Saturday as Wednesday), buses follow that day."
+ ],
+ "booking": "https://oas.iitmandi.ac.in/instituteprocess/common/login.aspx",
+ "contacts": [
+  [
+   "Transport control (South)",
+   "01905-267096"
+  ],
+  [
+   "Transport control (North)",
+   "01905-267219"
   ]
+ ],
+ "trips": [
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "all",
+   "bus": "Bus C",
+   "stops": [
+    [
+     "Mandi",
+     "07:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "07:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "mon-sat",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "06:50"
+    ],
+    [
+     "South Campus (OAT)",
+     "07:00"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sun-hol",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "07:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "07:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "mon-sat",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "07:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "07:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "mon-sat",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "Mandi",
+     "07:45"
+    ],
+    [
+     "South Campus (OAT)",
+     "08:30"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "mon-sat",
+   "bus": "Bus E, F",
+   "stops": [
+    [
+     "Mandi",
+     "08:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "08:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "sun-hol",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "Mandi",
+     "08:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "08:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sat-sun-hol",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "09:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "09:20"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "sat-sun-hol",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "Mandi",
+     "10:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "10:55"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "all",
+   "bus": "Bus C",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "11:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "11:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sun-hol",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "11:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "11:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "all",
+   "bus": "Bus C",
+   "stops": [
+    [
+     "Mandi",
+     "12:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "12:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "sun-hol",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "Mandi",
+     "13:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "13:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "mon-sat",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "14:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "14:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sun-hol",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "14:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "14:20"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sat",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "14:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "14:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "mon-sat",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "Mandi",
+     "15:15"
+    ],
+    [
+     "South Campus (OAT)",
+     "15:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "sun-hol",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "Mandi",
+     "15:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "15:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "sat",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "Mandi",
+     "15:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "15:55"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "all",
+   "bus": "Bus C, D",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "16:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "16:20"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "all",
+   "bus": "Bus C, D",
+   "stops": [
+    [
+     "Mandi",
+     "17:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "17:55"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sat",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "17:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "17:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sun-hol",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "17:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "17:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "mon-fri",
+   "bus": "Bus E, F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "17:40"
+    ],
+    [
+     "South Campus (OAT)",
+     "17:50"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "sat",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "17:40"
+    ],
+    [
+     "South Campus (OAT)",
+     "17:50"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "all",
+   "bus": "Bus C",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "18:30"
+    ],
+    [
+     "South Campus (OAT)",
+     "18:40"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "all",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "19:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "19:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "all",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "Mandi",
+     "19:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "19:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "all",
+   "bus": "Bus F",
+   "stops": [
+    [
+     "Mandi",
+     "20:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "20:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-mandi",
+   "days": "all",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "North Campus (A18)",
+     "20:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "20:10"
+    ],
+    [
+     "Mandi",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "all",
+   "bus": "Bus E",
+   "stops": [
+    [
+     "Mandi",
+     "21:10"
+    ],
+    [
+     "South Campus (OAT)",
+     "21:55"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "mandi",
+   "dir": "to-campus",
+   "days": "sat-sun-hol",
+   "bus": "Bus D",
+   "stops": [
+    [
+     "Mandi",
+     "21:00"
+    ],
+    [
+     "South Campus (OAT)",
+     "21:45"
+    ],
+    [
+     "North Campus (A18)",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "gharpa",
+   "dir": "from-north",
+   "days": "all",
+   "bus": "Bus G",
+   "stops": [
+    [
+     "North Campus",
+     "13:00"
+    ],
+    [
+     "Gharpa",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "gharpa",
+   "dir": "from-north",
+   "days": "all",
+   "bus": "Bus G",
+   "stops": [
+    [
+     "North Campus",
+     "17:30"
+    ],
+    [
+     "Gharpa",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "gharpa",
+   "dir": "to-north",
+   "days": "all",
+   "bus": "Bus G",
+   "stops": [
+    [
+     "Gharpa",
+     "08:30"
+    ],
+    [
+     "North Campus",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "gharpa",
+   "dir": "to-north",
+   "days": "all",
+   "bus": "Bus G",
+   "stops": [
+    [
+     "Gharpa",
+     "10:00"
+    ],
+    [
+     "North Campus",
+     null
+    ]
+   ]
+  },
+  {
+   "route": "gharpa",
+   "dir": "to-north",
+   "days": "all",
+   "bus": "Bus G",
+   "stops": [
+    [
+     "Gharpa",
+     "14:00"
+    ],
+    [
+     "North Campus",
+     null
+    ]
+   ]
+  }
+ ]
 }

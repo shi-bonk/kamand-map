@@ -404,24 +404,8 @@ btn3d.onclick = () => {
 };
 
 // ---- Bus timings ----------------------------------------------------------
-const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-$('#btn-bus').onclick = async () => {
-  let bus;
-  try { bus = await (await fetch('data/bus.json', { cache: 'no-cache' })).json(); }
-  catch { openSheet('<h2>Bus timings</h2><p class="desc">Couldn’t load timings. Are you offline?</p>'); return; }
-  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
-  const routes = bus.routes.map((r) => {
-    const nextIdx = r.departures.findIndex((d) => toMin(d) >= nowMin);
-    return `<h3>${esc(r.from)} → ${esc(r.to)}</h3>
-      ${r.note ? `<p class="meta">${esc(r.note)}</p>` : ''}
-      <div class="timings">${r.departures.map((d, i) => `<span class="${i === nextIdx ? 'next' : i < nextIdx || nextIdx < 0 ? 'past' : ''}">${esc(d)}</span>`).join('')}</div>
-      <p class="meta">${nextIdx >= 0 ? `Next: <strong>${esc(r.departures[nextIdx])}</strong>` : 'No more buses today'}</p>`;
-  }).join('');
-  openSheet(`<h2>Bus timings</h2>
-    ${bus.verified ? `<p class="meta">Updated ${esc(bus.updated)}</p>` : '<p><span class="tag-warn">Sample timings: not official yet</span></p>'}
-    ${routes}
-    ${bus.source ? `<p class="meta">Source: ${esc(bus.source)}</p>` : ''}`);
-};
+// The full timetable (real schedule, day filters, live estimates) lives in the illustrated map.
+$('#btn-bus').onclick = () => { location.href = './?buses'; };
 
 // ---- Geolocation ----------------------------------------------------------
 const locateBtn = $('#btn-locate');

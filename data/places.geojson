@@ -4,314 +4,18 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "beaskund-hostel",
-    "name": "Beaskund Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Beaskund"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.999981,
-     31.782052
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "dashir-hostel",
-    "name": "Dashir Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Dashir"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.998616,
-     31.783294
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "surajtaal-hostel",
-    "name": "Surajtaal Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Surajtaal"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.996597,
-     31.783367
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "suvalsar-hostel",
-    "name": "Suvalsar Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Suvalsar"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.995107,
-     31.78223
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "gaurikund-hostel",
-    "name": "Gaurikund Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Gaurikund"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.995019,
-     31.780548
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "ganga-hostel",
-    "name": "Ganga Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Ganga"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.996384,
-     31.779306
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "saraswati-hostel",
-    "name": "Saraswati Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Saraswati"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.998403,
-     31.779233
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "yamuna-hostel",
-    "name": "Yamuna Hostel",
-    "category": "hostel",
-    "area": "North Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Yamuna"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.999893,
-     31.78037
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "manimahesh-hostel",
-    "name": "Manimahesh Hostel",
-    "category": "hostel",
-    "area": "South Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Manimahesh"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.986391,
-     31.773778
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "nako-hostel",
-    "name": "Nako Hostel",
-    "category": "hostel",
-    "area": "South Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Nako"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.985157,
-     31.775004
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "prashar-hostel",
-    "name": "Prashar Hostel",
-    "category": "hostel",
-    "area": "South Campus",
-    "description": "Student hostel.",
-    "verified": true,
-    "aliases": [
-     "Prashar",
-     "Parashar"
-    ],
-    "source": "OpenStreetMap"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.98324,
-     31.77174
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "renuka-hostel",
-    "name": "Renuka Hostel",
-    "category": "hostel",
-    "area": "South Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Renuka"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.982609,
-     31.773222
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "chandrataal-hostel",
-    "name": "Chandrataal Hostel",
-    "category": "hostel",
-    "area": "South Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Chandrataal"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.983843,
-     31.771996
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "rewalsar-hostel",
-    "name": "Rewalsar Hostel",
-    "category": "hostel",
-    "area": "South Campus",
-    "description": "Student hostel.",
-    "verified": false,
-    "aliases": [
-     "Rewalsar"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.985734,
-     31.772274
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
     "id": "pine-mess",
     "name": "Pine Mess",
     "category": "food",
     "area": "North Campus",
-    "description": "Mess / dining hall.",
+    "description": "Round mess building in the heart of North campus.",
     "verified": true,
     "aliases": [
      "Pine",
      "mess",
      "dining"
     ],
-    "source": "OpenStreetMap"
+    "key": true
    },
    "geometry": {
     "type": "Point",
@@ -334,8 +38,7 @@
      "Oak",
      "mess",
      "dining"
-    ],
-    "source": "OpenStreetMap"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -348,69 +51,497 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "alder-mess",
-    "name": "Alder Mess",
+    "id": "drongo-canteen",
+    "name": "Drongo Canteen",
     "category": "food",
     "area": "North Campus",
-    "description": "Mess / dining hall.",
-    "verified": false,
+    "description": "Canteen next to Pine Mess.",
+    "verified": true,
     "aliases": [
-     "Alder",
-     "mess",
-     "dining"
+     "Drongo",
+     "canteen",
+     "snacks"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.996183,
-     31.781223
+     76.99671,
+     31.78095
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "peepal-mess",
-    "name": "Peepal Mess",
-    "category": "food",
+    "id": "central-library-a16",
+    "name": "Central Library (A16)",
+    "category": "academic",
     "area": "North Campus",
-    "description": "Mess / dining hall.",
-    "verified": false,
+    "description": "Institute central library.",
+    "verified": true,
     "aliases": [
-     "Peepal",
-     "mess",
-     "dining"
-    ]
+     "library",
+     "A16",
+     "books"
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.997181,
-     31.780233
+     76.99841,
+     31.7809
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "tulsi-mess",
-    "name": "Tulsi Mess",
-    "category": "food",
+    "id": "a17-academic-building",
+    "name": "A17 Academic Building",
+    "category": "academic",
     "area": "North Campus",
-    "description": "Mess / dining hall.",
-    "verified": false,
+    "description": "Academic block with lecture halls.",
+    "verified": true,
     "aliases": [
-     "Tulsi",
-     "mess",
-     "dining"
+     "A17",
+     "classes",
+     "lecture hall"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.998619,
-     31.780717
+     76.99914,
+     31.78134
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "health-centre",
+    "name": "Health Centre",
+    "category": "health",
+    "area": "North Campus",
+    "description": "Institute health centre: doctor, procedure room, physiotherapy.",
+    "verified": true,
+    "aliases": [
+     "hospital",
+     "doctor",
+     "medical",
+     "clinic"
+    ],
+    "key": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99455,
+     31.78063
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sports-complex-village-square",
+    "name": "Sports Complex & Village Square",
+    "category": "sports",
+    "area": "North Campus",
+    "description": "Gym, indoor sports and the Village Square hangout.",
+    "verified": true,
+    "aliases": [
+     "gym",
+     "VS",
+     "village square",
+     "sports"
+    ],
+    "key": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99502,
+     31.78086
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cv-raman-guest-house",
+    "name": "CV Raman Guest House",
+    "category": "admin",
+    "area": "North Campus",
+    "description": "Institute guest house for visitors.",
+    "verified": true,
+    "aliases": [
+     "guest house",
+     "visitors"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99452,
+     31.7815
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "humming-bird-residence-ihub",
+    "name": "Humming Bird Residence (IHUb)",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Residence tower for IHUb students.",
+    "verified": true,
+    "aliases": [
+     "IHUb",
+     "hostel"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9933,
+     31.78218
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ganga-hostel",
+    "name": "Ganga Hostel",
+    "category": "hostel",
+    "area": "North Campus",
+    "description": "Student hostel.",
+    "verified": true,
+    "aliases": [
+     "Ganga",
+     "hostel"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.00299,
+     31.78085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "hockey-ground",
+    "name": "Hockey Ground",
+    "category": "sports",
+    "area": "North Campus",
+    "description": "Hockey ground at the east end of North campus.",
+    "verified": true,
+    "aliases": [
+     "hockey",
+     "ground"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.00346,
+     31.78301
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kirdoo-cafe",
+    "name": "KIRDOO Cafe",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Cafe on the main road above campus.",
+    "verified": true,
+    "aliases": [
+     "Kirdoo",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99926,
+     31.7843
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "north-caf",
+    "name": "North Café",
+    "category": "food",
+    "area": "North Campus",
+    "description": "Cafe on the Mandi–Bajaura road.",
+    "verified": true,
+    "aliases": [
+     "north cafe",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99781,
+     31.78408
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "madina-masjid",
+    "name": "Madina Masjid",
+    "category": "sight",
+    "area": "North Campus",
+    "description": "Mosque on the Mandi–Bajaura road.",
+    "verified": true,
+    "aliases": [
+     "masjid",
+     "mosque"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.00227,
+     31.78421
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "iit-mandi-bus-stop",
+    "name": "IIT Mandi Bus Stop",
+    "category": "transport",
+    "area": "Kamand",
+    "description": "Bus stop on the main road between the campuses.",
+    "verified": true,
+    "aliases": [
+     "bus",
+     "bus stop"
+    ],
+    "key": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99081,
+     31.78069
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kamand-bridge",
+    "name": "Kamand Bridge",
+    "category": "sight",
+    "area": "Kamand",
+    "description": "Bridge over the Uhl river near South campus.",
+    "verified": true,
+    "aliases": [
+     "bridge",
+     "Uhl"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98457,
+     31.77995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "indianoil-petrol-pump",
+    "name": "IndianOil Petrol Pump",
+    "category": "services",
+    "area": "Kamand",
+    "description": "Fuel station on the Mandi road.",
+    "verified": true,
+    "aliases": [
+     "petrol",
+     "fuel",
+     "pump"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98423,
+     31.77856
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "vrindavan-vatika",
+    "name": "Vrindavan Vatika",
+    "category": "sight",
+    "area": "Kamand",
+    "description": "Garden on the slope below North campus.",
+    "verified": true,
+    "aliases": [
+     "garden",
+     "park"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99563,
+     31.77833
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dev-bhoomi-cafe",
+    "name": "Dev Bhoomi Cafe",
+    "category": "food",
+    "area": "Kamand",
+    "description": "Cafe south of North campus.",
+    "verified": true,
+    "aliases": [
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.00029,
+     31.77779
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "anmol-waterfall",
+    "name": "Anmol Waterfall",
+    "category": "sight",
+    "area": "Kamand",
+    "description": "Waterfall trail. Google Maps lists it as temporarily closed.",
+    "verified": true,
+    "aliases": [
+     "waterfall"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.99032,
+     31.77466
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "chowki-dhar",
+    "name": "Chowki Dhar",
+    "category": "sight",
+    "area": "Kamand",
+    "description": "Hilltop trek above North campus.",
+    "verified": true,
+    "aliases": [
+     "trek",
+     "hike",
+     "viewpoint"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.001,
+     31.78706
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "iit-mandi-south-campus-gate",
+    "name": "IIT Mandi South Campus Gate",
+    "category": "admin",
+    "area": "South Campus",
+    "description": "South campus entrance and check post.",
+    "verified": true,
+    "aliases": [
+     "south campus",
+     "gate",
+     "check post"
+    ],
+    "key": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98626,
+     31.7755
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cricket-ground",
+    "name": "Cricket Ground",
+    "category": "sports",
+    "area": "South Campus",
+    "description": "Institute cricket ground.",
+    "verified": true,
+    "aliases": [
+     "cricket",
+     "ground"
+    ],
+    "key": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.9851,
+     31.77449
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "basketball-court",
+    "name": "Basketball Court",
+    "category": "sports",
+    "area": "South Campus",
+    "description": "Basketball court.",
+    "verified": true,
+    "aliases": [
+     "basketball"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98486,
+     31.77329
     ]
    }
   },
@@ -425,10 +556,9 @@
     "verified": true,
     "aliases": [
      "Cedar",
-     "mess",
-     "dining"
-    ],
-    "source": "OpenStreetMap"
+     "D1",
+     "mess"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -446,18 +576,19 @@
     "category": "food",
     "area": "South Campus",
     "description": "Mess / dining hall.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Maple",
-     "mess",
-     "dining"
-    ]
+     "D2",
+     "mess"
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.983777,
-     31.774169
+     76.98371,
+     31.77218
     ]
    }
   },
@@ -469,536 +600,41 @@
     "category": "food",
     "area": "South Campus",
     "description": "Mess / dining hall.",
-    "verified": false,
+    "verified": true,
     "aliases": [
      "Gulmohar",
-     "mess",
-     "dining"
+     "D3",
+     "mess"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.983513,
-     31.773134
+     76.98225,
+     31.7699
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "amaltaas-mess",
-    "name": "Amaltaas Mess",
-    "category": "food",
+    "id": "prashar-hostel-b6",
+    "name": "Prashar Hostel (B6)",
+    "category": "hostel",
     "area": "South Campus",
-    "description": "Mess / dining hall.",
-    "verified": false,
-    "aliases": [
-     "Amaltaas",
-     "mess",
-     "dining"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.984613,
-     31.772605
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "sanobar-mess",
-    "name": "Sanobar Mess",
-    "category": "food",
-    "area": "South Campus",
-    "description": "Mess / dining hall.",
-    "verified": false,
-    "aliases": [
-     "Sanobar",
-     "mess",
-     "dining"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.985556,
-     31.773313
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "treepie-canteen",
-    "name": "Treepie Canteen",
-    "category": "food",
-    "area": "North Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Treepie",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.997997,
-     31.782845
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "drongo-canteen",
-    "name": "Drongo Canteen",
-    "category": "food",
-    "area": "North Campus",
-    "description": "Canteen.",
+    "description": "Student hostel.",
     "verified": true,
     "aliases": [
-     "Drongo",
-     "canteen",
-     "snacks",
-     "cafe"
-    ],
-    "source": "OpenStreetMap"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.99671,
-     31.78095
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "monal-canteen",
-    "name": "Monal Canteen",
-    "category": "food",
-    "area": "North Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Monal",
-     "canteen",
-     "snacks",
-     "cafe"
+     "Parashar",
+     "B6",
+     "hostel"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.995645,
-     31.780886
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "red-start-canteen",
-    "name": "Red Start Canteen",
-    "category": "food",
-    "area": "North Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Red Start",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.997003,
-     31.779755
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "parakeet-canteen",
-    "name": "Parakeet Canteen",
-    "category": "food",
-    "area": "North Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Parakeet",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.998858,
-     31.780169
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "cuckoo-canteen",
-    "name": "Cuckoo Canteen",
-    "category": "food",
-    "area": "North Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Cuckoo",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.999355,
-     31.781714
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "magpie-canteen",
-    "name": "Magpie Canteen",
-    "category": "food",
-    "area": "South Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Magpie",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.98425,
-     31.774682
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "sunbird-canteen",
-    "name": "Sunbird Canteen",
-    "category": "food",
-    "area": "South Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Sunbird",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.983082,
-     31.773292
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "bulbul-canteen",
-    "name": "Bulbul Canteen",
-    "category": "food",
-    "area": "South Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Bulbul",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.98475,
-     31.772318
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "barbet-canteen",
-    "name": "Barbet Canteen",
-    "category": "food",
-    "area": "South Campus",
-    "description": "Canteen.",
-    "verified": false,
-    "aliases": [
-     "Barbet",
-     "canteen",
-     "snacks",
-     "cafe"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.985918,
-     31.773708
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "central-library",
-    "name": "Central Library",
-    "category": "academic",
-    "area": "North Campus",
-    "description": "Institute library.",
-    "verified": false,
-    "aliases": [
-     "library",
-     "books"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9971,
-     31.7816
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "academic-blocks-north",
-    "name": "Academic Blocks (North)",
-    "category": "academic",
-    "area": "North Campus",
-    "description": "Main teaching and research buildings.",
-    "verified": false,
-    "aliases": [
-     "A block",
-     "classrooms",
-     "labs",
-     "lecture hall"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9981,
-     31.7809
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "a-9-building",
-    "name": "A-9 Building",
-    "category": "admin",
-    "area": "North Campus",
-    "description": "Infrastructure office is on the third floor.",
-    "verified": false,
-    "aliases": [
-     "A9",
-     "infra office"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9987,
-     31.7806
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "main-auditorium",
-    "name": "Main Auditorium",
-    "category": "academic",
-    "area": "North Campus",
-    "description": "Used for institute events, talks and fests.",
-    "verified": false,
-    "aliases": [
-     "auditorium",
-     "events"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9985,
-     31.7819
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "village-square",
-    "name": "Village Square",
-    "category": "other",
-    "area": "North Campus",
-    "description": "Open hangout space.",
-    "verified": false,
-    "aliases": [
-     "VS",
-     "hangout"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9976,
-     31.7814
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "health-centre-institute-hospital",
-    "name": "Health Centre (Institute Hospital)",
-    "category": "health",
-    "area": "North Campus",
-    "description": "Institute health centre with procedure room and physiotherapy.",
-    "verified": true,
-    "aliases": [
-     "hospital",
-     "doctor",
-     "medical",
-     "clinic",
-     "pharmacy"
-    ],
-    "phone": "",
-    "source": "OpenStreetMap"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.99455,
-     31.78063
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "guest-house",
-    "name": "Guest House",
-    "category": "admin",
-    "area": "North Campus",
-    "description": "Institute guest house for visitors.",
-    "verified": false,
-    "aliases": [
-     "visitors",
-     "stay"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9963,
-     31.7825
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "campus-school",
-    "name": "Campus School",
-    "category": "other",
-    "area": "North Campus",
-    "description": "Campus school.",
-    "verified": false,
-    "aliases": [
-     "school",
-     "KV"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9977,
-     31.7798
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "sports-complex-gym-north",
-    "name": "Sports Complex & Gym (North)",
-    "category": "sports",
-    "area": "North Campus",
-    "description": "Gymnasium, swimming pool, hockey field, tennis, basketball and volleyball courts.",
-    "verified": false,
-    "aliases": [
-     "gym",
-     "swimming pool",
-     "hockey",
-     "tennis",
-     "basketball",
-     "volleyball"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9991,
-     31.7829
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "south-campus-academic-blocks",
-    "name": "South Campus Academic Blocks",
-    "category": "academic",
-    "area": "South Campus",
-    "description": "Older teaching and research blocks.",
-    "verified": false,
-    "aliases": [
-     "labs",
-     "classrooms"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9848,
-     31.7738
+     76.98324,
+     31.77174
     ]
    }
   },
@@ -1009,14 +645,13 @@
     "name": "Medical Unit (South)",
     "category": "health",
     "area": "South Campus",
-    "description": "Medical unit on South campus.",
+    "description": "South campus medical unit.",
     "verified": true,
     "aliases": [
      "doctor",
      "medical",
      "clinic"
-    ],
-    "source": "OpenStreetMap"
+    ]
    },
    "geometry": {
     "type": "Point",
@@ -1029,179 +664,249 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "sports-complex-south",
-    "name": "Sports Complex (South)",
-    "category": "sports",
+    "id": "sbi-pnb-atms",
+    "name": "SBI & PNB ATMs",
+    "category": "atm",
     "area": "South Campus",
-    "description": "Yoga room, badminton hall and table tennis hall.",
-    "verified": false,
+    "description": "SBI ATM, PNB ATM and a Punjab National Bank branch.",
+    "verified": true,
     "aliases": [
-     "badminton",
-     "table tennis",
-     "yoga",
-     "TT"
-    ]
+     "ATM",
+     "bank",
+     "SBI",
+     "PNB",
+     "cash"
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9853,
-     31.7727
+     76.98645,
+     31.77541
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "cricket-football-ground-south",
-    "name": "Cricket & Football Ground (South)",
-    "category": "sports",
+    "id": "a-hase-waterfall",
+    "name": "A hase Waterfall",
+    "category": "sight",
     "area": "South Campus",
-    "description": "Cricket ground and football ground.",
-    "verified": false,
+    "description": "Small waterfall behind South campus.",
+    "verified": true,
     "aliases": [
-     "cricket",
-     "football",
-     "ground"
+     "waterfall"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9846,
-     31.7722
+     76.98629,
+     31.77252
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "faculty-staff-recreation-club",
-    "name": "Faculty & Staff Recreation Club",
-    "category": "other",
+    "id": "botanical-garden-pathway",
+    "name": "Botanical Garden Pathway",
+    "category": "sight",
     "area": "South Campus",
-    "description": "Recreation centre.",
-    "verified": false,
+    "description": "Garden walk. Google Maps lists it as temporarily closed.",
+    "verified": true,
     "aliases": [
-     "club"
+     "garden",
+     "botanical"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9835,
-     31.7745
+     76.98891,
+     31.776
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "kamand-bus-stop",
-    "name": "Kamand Bus Stop",
-    "category": "transport",
+    "id": "forest-department-nursery",
+    "name": "Forest Department Nursery",
+    "category": "sight",
+    "area": "South Campus",
+    "description": "Plant nursery by the Uhl river.",
+    "verified": true,
+    "aliases": [
+     "nursery",
+     "plants"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98328,
+     31.77517
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "markandey-dhaba",
+    "name": "Markandey Dhaba",
+    "category": "food",
     "area": "Kamand",
-    "description": "Buses to Mandi town stop here.",
-    "verified": false,
+    "description": "Roadside dhaba.",
+    "verified": true,
     "aliases": [
-     "bus",
-     "Kamand village"
+     "dhaba"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9832,
-     31.7712
+     76.98811,
+     31.77701
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "mandi-bus-stand-isbt",
-    "name": "Mandi Bus Stand (ISBT)",
+    "id": "raju-dhaba",
+    "name": "Raju Dhaba",
+    "category": "food",
+    "area": "Kamand",
+    "description": "Roadside dhaba across the river.",
+    "verified": true,
+    "aliases": [
+     "dhaba"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98322,
+     31.77681
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "aayush-food-cafe",
+    "name": "Aayush Food Cafe",
+    "category": "food",
+    "area": "Kamand",
+    "description": "Cafe near the bridge.",
+    "verified": true,
+    "aliases": [
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98336,
+     31.7774
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "the-treat-kamand",
+    "name": "The Treat Kamand",
+    "category": "food",
+    "area": "Kamand",
+    "description": "Cafe near South campus gate.",
+    "verified": true,
+    "aliases": [
+     "treat",
+     "cafe"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.98843,
+     31.77655
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "isbt-mandi-bus-stand",
+    "name": "ISBT Mandi (Bus Stand)",
     "category": "transport",
     "area": "Mandi town",
-    "description": "Main bus stand for HRTC and private buses to Kamand, Kullu, Manali, Chandigarh and Delhi.",
-    "verified": false,
+    "description": "Main bus stand for HRTC and private buses: Kamand, Kullu, Manali, Chandigarh, Delhi.",
+    "verified": true,
     "aliases": [
      "ISBT",
      "bus stand",
      "HRTC"
-    ]
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9285,
-     31.71
+     76.93686,
+     31.7053
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "seri-manch",
-    "name": "Seri Manch",
-    "category": "sight",
+    "id": "seri-manch-indira-market",
+    "name": "Seri Manch & Indira Market",
+    "category": "market",
     "area": "Mandi town",
-    "description": "Open-air stage in the heart of town. Venue for the Shivratri fair.",
+    "description": "Open-air stage in the town centre with the underground Indira Market around it. Venue for the Shivratri fair.",
     "verified": false,
     "aliases": [
      "Seri",
+     "Indira market",
+     "Chauhatta",
+     "market",
      "Shivratri"
-    ]
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
      76.9318,
-     31.7076
+     31.7088
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "indira-market",
-    "name": "Indira Market",
-    "category": "shop",
-    "area": "Mandi town",
-    "description": "Underground market around Seri Manch: clothes, electronics, food.",
-    "verified": false,
-    "aliases": [
-     "market",
-     "shopping"
-    ]
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.9323,
-     31.708
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "bhutnath-temple",
-    "name": "Bhutnath Temple",
+    "id": "bhootnath-temple",
+    "name": "Bhootnath Temple",
     "category": "sight",
     "area": "Mandi town",
-    "description": "Old Shiva temple near the town centre.",
-    "verified": false,
+    "description": "Old Shiva temple in the town centre.",
+    "verified": true,
     "aliases": [
-     "temple",
-     "Shiva"
-    ]
+     "Bhutnath",
+     "temple"
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.9311,
-     31.7071
+     76.93141,
+     31.71006
     ]
    }
   },
@@ -1212,40 +917,109 @@
     "name": "Panchvaktra Temple",
     "category": "sight",
     "area": "Mandi town",
-    "description": "Shiva temple at the confluence of the Beas and Suketi rivers.",
-    "verified": false,
+    "description": "Shiva temple at the confluence of the Beas and Suketi.",
+    "verified": true,
     "aliases": [
-     "temple",
-     "Beas"
-    ]
+     "Panchvaktra",
+     "temple"
+    ],
+    "key": true
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.928,
-     31.7113
+     76.93556,
+     31.71197
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "id": "victoria-bridge",
-    "name": "Victoria Bridge",
+    "id": "triloknath-temple",
+    "name": "Triloknath Temple",
     "category": "sight",
     "area": "Mandi town",
-    "description": "Historic suspension bridge over the Beas.",
-    "verified": false,
+    "description": "Temple on the Beas riverbank.",
+    "verified": true,
     "aliases": [
-     "bridge",
-     "Beas"
+     "Triloknath",
+     "temple"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.929,
-     31.7104
+     76.93595,
+     31.71274
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bhimakali-temple",
+    "name": "Bhimakali Temple",
+    "category": "sight",
+    "area": "Mandi town",
+    "description": "Temple and museum across the Beas in Bhiuli.",
+    "verified": true,
+    "aliases": [
+     "Bhima Kali",
+     "temple",
+     "museum"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.94599,
+     31.70203
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "purani-mandi-old-mandi",
+    "name": "Purani Mandi (Old Mandi)",
+    "category": "sight",
+    "area": "Mandi town",
+    "description": "The old town across the Beas.",
+    "verified": true,
+    "aliases": [
+     "old mandi",
+     "purani mandi"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.93742,
+     31.71354
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "paddal-ground",
+    "name": "Paddal Ground",
+    "category": "sports",
+    "area": "Mandi town",
+    "description": "Big ground next to the bus stand. Hosts the Shivratri fair.",
+    "verified": true,
+    "aliases": [
+     "Paddal",
+     "ground",
+     "mela"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.93666,
+     31.7059
     ]
    }
   },
@@ -1256,19 +1030,62 @@
     "name": "Zonal Hospital Mandi",
     "category": "health",
     "area": "Mandi town",
-    "description": "Main government hospital in Mandi.",
-    "verified": false,
+    "description": "Netaji Subhash Chandra Bose Zonal Hospital, the main government hospital.",
+    "verified": true,
     "aliases": [
      "hospital",
      "emergency",
-     "government hospital"
+     "zonal"
+    ],
+    "key": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.92701,
+     31.71145
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mandav-hospital",
+    "name": "Mandav Hospital",
+    "category": "health",
+    "area": "Mandi town",
+    "description": "Private hospital near Palace Colony.",
+    "verified": true,
+    "aliases": [
+     "hospital"
     ]
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     76.93,
-     31.704
+     76.92868,
+     31.70709
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "vallabh-government-college",
+    "name": "Vallabh Government College",
+    "category": "academic",
+    "area": "Mandi town",
+    "description": "Government college.",
+    "verified": true,
+    "aliases": [
+     "college"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.93827,
+     31.70659
     ]
    }
   },
@@ -1345,12 +1162,11 @@
     "name": "Shobla Multiplex, Kullu",
     "category": "cinema",
     "area": "Nearby towns",
-    "description": "Working multiplex on Ramshila Road, Kullu. About 70 km from campus (around 2 hours by road). Listed on District for showtimes.",
+    "description": "Working multiplex on Ramshila Road, Kullu, about 70 km away.",
     "verified": false,
     "aliases": [
      "movies",
      "cinema",
-     "theatre",
      "Kullu"
     ]
    },
@@ -1369,12 +1185,11 @@
     "name": "Piccadily Multiplex, Manali",
     "category": "cinema",
     "area": "Nearby towns",
-    "description": "Multiplex in Manali, about 110 km from campus.",
+    "description": "Multiplex in Manali, about 110 km away.",
     "verified": false,
     "aliases": [
      "movies",
      "cinema",
-     "theatre",
      "Manali"
     ]
    },
@@ -1393,12 +1208,11 @@
     "name": "Yaashitaa Multiplex, Palampur",
     "category": "cinema",
     "area": "Nearby towns",
-    "description": "Multiplex at Ghuggar, Palampur, about 110 km from campus.",
+    "description": "Multiplex at Ghuggar, Palampur, about 110 km away.",
     "verified": false,
     "aliases": [
      "movies",
      "cinema",
-     "theatre",
      "Palampur"
     ]
    },
@@ -1407,32 +1221,6 @@
     "coordinates": [
      76.545,
      32.105
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "sbi-pnb-atms-south-campus",
-    "name": "SBI & PNB ATMs (South Campus)",
-    "category": "atm",
-    "area": "South Campus",
-    "description": "SBI ATM, PNB ATM and a Punjab National Bank branch.",
-    "verified": true,
-    "aliases": [
-     "ATM",
-     "bank",
-     "SBI",
-     "PNB",
-     "cash"
-    ],
-    "source": "OpenStreetMap"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     76.98645,
-     31.77541
     ]
    }
   }
